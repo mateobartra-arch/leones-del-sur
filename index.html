@@ -175,6 +175,16 @@ h1,h2,h3,.big{font-weight:900;text-transform:uppercase;line-height:.95;letter-sp
 .svc-card li{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:6px 10px;border-radius:6px;background:rgba(248,223,36,.14);color:var(--accent)}
 .svc-card .by{margin-top:14px;font-size:13.5px;color:#9d9da6}
 
+/* ---------- trabaja con nosotros (blanco) ---------- */
+.join{background:var(--white);padding:72px 0;border-bottom:1px solid var(--line)}
+.join-box{display:grid;gap:20px;align-items:center;border:2px solid var(--ink);border-radius:var(--radius);padding:26px 18px 26px 26px;position:relative;overflow:hidden}
+.join-box::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--accent)}
+.join-ic{width:68px;height:68px;border-radius:50%;background:var(--ink);color:var(--accent);display:grid;place-items:center}
+.join-ic svg{width:48px;height:48px}
+.join h2{font-size:clamp(1.6rem,6.7vw,3.6rem);margin:10px 0 10px;overflow-wrap:anywhere}
+.join p{color:var(--muted);font-size:17px;max-width:44ch}
+.join .btn{width:100%}
+
 /* ---------- ubicación (blanco) ---------- */
 .loc{background:var(--paper)}
 .loc-grid{display:grid;gap:22px;margin-top:30px}
@@ -230,6 +240,11 @@ h1,h2,h3,.big{font-weight:900;text-transform:uppercase;line-height:.95;letter-sp
   .cards{grid-template-columns:repeat(2,1fr);gap:18px}
   .svc{grid-template-columns:repeat(2,1fr);gap:18px}
   .why-grid{grid-template-columns:repeat(2,1fr);column-gap:48px}
+  .join{padding:100px 0}
+  .join-box{grid-template-columns:auto 1fr auto;gap:32px;padding:40px 44px 40px 52px}
+  .join-ic{width:88px;height:88px}
+  .join-ic svg{width:64px;height:64px}
+  .join .btn{width:auto}
   .loc-grid{grid-template-columns:1.25fr 1fr;align-items:stretch}
   .map{aspect-ratio:auto;min-height:480px}
   .loc-btns{grid-template-columns:1fr 1fr}
@@ -313,6 +328,11 @@ h1,h2,h3,.big{font-weight:900;text-transform:uppercase;line-height:.95;letter-sp
   <section class="sec extra" id="servicios">
     <img class="bg" src="fotos/taller.jpg" alt="" loading="lazy">
     <div class="wrap" id="extraIn"></div>
+  </section>
+
+  <!-- 5b. Trabaja con nosotros -->
+  <section class="join" id="trabaja">
+    <div class="wrap" id="joinIn"></div>
   </section>
 
   <!-- 6. Ubicación -->
@@ -431,6 +451,14 @@ const NEGOCIO = {
     ]
   },
 
+  trabaja: {
+    eyebrow: "Trabaja con nosotros",
+    titulo: "¿Tienes un camión plataforma?",
+    texto: "Trabaja con nosotros. Escríbenos por WhatsApp y conversamos.",
+    boton: "Escríbenos",
+    mensaje: "Hola, vi su página. Tengo un camión plataforma y quiero trabajar con ustedes."
+  },
+
   cierre: {
     titulo: "Cotiza tu revisión",
     apoyo: "Elige tu vehículo y te respondemos por WhatsApp.",
@@ -453,6 +481,7 @@ const ICON = {
   receipt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>',
   cert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 8h10M7 11h6"/><path d="m14 16 1 5 2-1.5 2 1.5 1-5"/></svg>',
   med: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 10.5v6M9 13.5h6"/></svg>',
+  flatbed: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 30h26l3-4h11v8"/><path d="M33 26V16h6l5 8"/><path d="M4 30v4h40"/><circle cx="12" cy="36" r="3.5"/><circle cx="36" cy="36" r="3.5"/><path d="M8 24l14-6"/></svg>',
   route: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8z"/></svg>'
 };
 
@@ -465,7 +494,8 @@ $("#brand").innerHTML = `<img src="${N.logo}" alt="Logo ${N.nombreCorto}" width=
 $("#navDesk").innerHTML = MENU.map(([h,t]) => `<a href="${h}">${t}</a>`).join("");
 $("#hdrWa").href = wa(N.portada.mensaje);
 $("#hdrWa").innerHTML = ICON.wa;
-$("#menu").innerHTML = `<ul>${MENU.map(([h,t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul>
+const MENU_MOVIL = [...MENU.slice(0, 4), ["#trabaja", "Trabaja con nosotros"], ...MENU.slice(4)];
+$("#menu").innerHTML = `<ul>${MENU_MOVIL.map(([h,t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul>
   <a class="btn btn-wa btn-block" target="_blank" rel="noopener" href="${wa(N.portada.mensaje)}">${ICON.wa}Escribir por WhatsApp</a>
   <p class="menu-meta">${N.direccion}, ${N.distrito}, ${N.ciudad}</p>`;
 
@@ -512,6 +542,13 @@ $("#extraIn").innerHTML = `<span class="eyebrow">Servicios extra</span><h2>${N.s
   <div class="svc">${N.servicios.items.map(s => `<div class="svc-card"><span class="ic">${ICON[s.icono]}</span><h3>${s.titulo}</h3><p>${s.texto}</p>
     <ul>${s.etiquetas.map(e => `<li>${e}</li>`).join("")}</ul><p class="by">${s.por}</p></div>`).join("")}</div>
   <a class="btn btn-wa" target="_blank" rel="noopener" href="${wa("Hola, vi su página y quiero información sobre sus servicios extra.")}">${ICON.wa}Preguntar por WhatsApp</a>`;
+
+// Trabaja con nosotros
+$("#joinIn").innerHTML = `<div class="join-box">
+    <span class="join-ic">${ICON.flatbed}</span>
+    <div><span class="eyebrow">${N.trabaja.eyebrow}</span><h2>${N.trabaja.titulo}</h2><p>${N.trabaja.texto}</p></div>
+    <a class="btn btn-wa" target="_blank" rel="noopener" href="${wa(N.trabaja.mensaje)}">${ICON.wa}${N.trabaja.boton}</a>
+  </div>`;
 
 // Ubicación
 const hoy = new Date().getDay();
