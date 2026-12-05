@@ -1,0 +1,13 @@
+Fotos referenciales de Unsplash (licencia Unsplash, uso gratuito).
+Reemplazar por fotos reales del local cuando sea posible.
+
+portada.jpg     https://images.unsplash.com/photo-1745956983820-6e960f7e8472
+camiones.jpg    https://images.unsplash.com/photo-1622645636770-11fbf0611463
+buses.jpg       https://images.unsplash.com/photo-1544620347-c4fd4a3d5957
+camionetas.jpg  https://images.unsplash.com/photo-1776043904248-679aa95b9364
+automoviles.jpg https://images.unsplash.com/photo-1773072318828-1bb64ad83758
+taxis.jpg       https://images.unsplash.com/photo-1624607391672-2b7d1bcafe7c
+mina.jpg        https://images.unsplash.com/photo-1786209273552-3b57dec47c94
+taller.jpg      https://images.unsplash.com/photo-1734535677994-1418118175ca
+
+logo.webp / logo-192.png / favicon.png: logo de la página de Facebook del negocio.
