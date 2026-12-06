@@ -28,6 +28,7 @@
   --line:#e2e5e9;
   --accent:#f9df22;          /* amarillo del logo */
   --accent-h:#ffe94d;
+  --pin:#e53935;             /* rojo del pin del mapa */
   --radius:12px;
   --btn-r:10px;
   --shadow:0 4px 16px rgba(0,0,0,.05);
@@ -160,11 +161,47 @@ h3{font-size:18px;font-weight:700}
 .join-b p{color:var(--muted)}
 .join-b .btn{margin-top:18px}
 
-/* ubicación */
-.loc{display:grid;gap:16px}
-.info{display:grid;gap:18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
-.info h3{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-.info small{display:block;color:var(--muted);font-size:14px}
+/* ubicación: mapa grande con pin rojo + tarjeta */
+.loc{position:relative}
+.mapbox{position:relative;height:380px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#eef0f3;box-shadow:var(--shadow);isolation:isolate}
+.lmap{position:absolute;inset:0;z-index:0}
+.lmap iframe{width:100%;height:100%;border:0}
+.lmap.leaflet-container{font-family:Lato,system-ui,sans-serif;background:#eef0f3}
+.lmap .leaflet-tile-pane{filter:saturate(.18) brightness(1.04) contrast(.95)}   /* mapa casi gris: el pin rojo resalta */
+.lmap .leaflet-bar a{width:36px;height:36px;line-height:36px;font-size:20px;color:var(--ink)}
+.lmap .leaflet-bar{border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:10px;overflow:hidden}
+.leaflet-control-attribution{font-size:10px}
+.map-tools{position:absolute;z-index:800;right:12px;top:12px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+.map-tools>*{pointer-events:auto}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.12);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.chip svg{width:18px;height:18px;color:var(--pin)}
+.chip:hover{border-color:var(--ink)}
+.dist{background:var(--ink);color:#fff;font-size:13px;font-weight:700;line-height:1.35;padding:8px 12px;border-radius:10px;max-width:230px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.dist[hidden]{display:none}
+.pin{position:relative;width:48px;height:60px}
+.pin svg{position:absolute;inset:0;width:48px;height:60px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.28))}
+.pin img{position:absolute;left:8px;top:8px;width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:#fff}
+.pin-in{position:absolute;inset:0;animation:drop .7s cubic-bezier(.3,1.6,.6,1) both}
+.pulse{position:absolute;left:50%;bottom:0;width:20px;height:20px;margin:0 0 -10px -10px;border-radius:50%;background:rgba(229,57,53,.5);animation:pulse 2s ease-out infinite}
+.pulse.b{animation-delay:1s}
+@keyframes pulse{0%{transform:scale(.3);opacity:1}100%{transform:scale(4.2);opacity:0}}
+@keyframes drop{0%{transform:translateY(-40px);opacity:0}100%{transform:none;opacity:1}}
+.lmap .leaflet-tooltip.pin-tip{font-family:Lato,system-ui,sans-serif;background:#fff;border:0;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.16);padding:8px 12px;font-weight:900;font-size:14px;line-height:1.25;color:var(--ink);white-space:nowrap}
+.leaflet-tooltip.pin-tip small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.leaflet-tooltip-top.pin-tip::before{border-top-color:#fff}
+.me{width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.22),0 2px 6px rgba(0,0,0,.3)}
+.loc-card{position:relative;z-index:2;margin:-32px 10px 0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 12px 32px rgba(0,0,0,.10);padding:20px 16px;display:grid;gap:18px}
+.status{justify-self:start;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:#e8f7ee;color:#13723a}
+.status i{position:relative;width:8px;height:8px;border-radius:50%;background:#1faa59}
+.status i::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:pulse 1.8s ease-out infinite}
+.status.closed{background:#fdeceb;color:#b3261e}
+.status.closed i{background:var(--pin)}
+.status.closed i::after{animation:none}
+.addr b{display:block;font-size:19px;line-height:1.25}
+.addr small{display:block;color:var(--muted);font-size:14px;margin-top:4px}
+.nav-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nav-btns .btn-d{grid-column:1/-1}
+.loc-card h4{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
 .hours{width:100%;border-collapse:collapse;font-size:15px}
 .hours td{padding:6px 0;border-bottom:1px solid var(--line)}
 .hours tr:last-child td{border-bottom:0}
@@ -173,9 +210,6 @@ h3{font-size:18px;font-weight:700}
 .hours tr.today td:first-child::after{content:"Hoy";margin-left:8px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--accent);vertical-align:1px}
 .phones{display:flex;flex-wrap:wrap;gap:6px 16px}
 .phones a{font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)}
-.loc-btns{display:grid;gap:10px}
-.map{position:relative;height:240px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--bg-2)}
-.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
 /* cierre */
 .close{background:var(--accent);border-radius:var(--radius);padding:28px 20px}
@@ -235,10 +269,10 @@ h3{font-size:18px;font-weight:700}
   .join{grid-template-columns:1.1fr 1fr;align-items:center}
   .join img{height:100%;aspect-ratio:auto;min-height:300px}
   .join-b{padding:40px}
-  .loc{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:stretch}
-  .info{padding:24px}
-  .loc-btns{grid-template-columns:1fr 1fr}
-  .map{height:auto;min-height:440px}
+  .mapbox{height:620px}
+  .lmap .leaflet-top.leaflet-left{left:404px}
+  .loc-card{position:absolute;left:24px;top:24px;width:380px;margin:0;padding:24px;max-height:calc(100% - 48px);overflow:auto}
+  .map-tools{right:20px;top:20px}
   .close{padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
   .form{margin-top:0}
   .ftr{padding-bottom:56px}
@@ -438,7 +472,13 @@ const ICON = {
 /* ---------------------- armado de la página ---------------------- */
 const N = NEGOCIO;
 const MENU = [["#vehiculos","Vehículos"],["#empresa","Empresa"],["#por-que","Por qué"],["#servicios","Servicios"],["#trabaja","Trabaja con nosotros"],["#ubicacion","Ubicación"]];
-const hoy = new Date().getDay();
+// Día y hora en Arequipa (hora de Lima), sin importar la zona horaria del visitante
+const ahoraLima = () => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Lima", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+    .formatToParts(new Date()).map(x => [x.type, x.value]));
+  return { dia: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday), min: (+p.hour % 24) * 60 + +p.minute };
+};
+const hoy = ahoraLima().dia;
 const horarioHoy = N.horario.find(x => x.d.includes(hoy));
 const head = (label, titulo, apoyo) => `<div class="head"><span class="label dot">${label}</span><h2>${titulo}</h2>${apoyo ? `<p>${apoyo}</p>` : ""}</div>`;
 
@@ -503,22 +543,98 @@ $("#joinIn").innerHTML = `<div class="join">
       <a class="btn btn-y" target="_blank" rel="noopener" href="${wa(N.trabaja.mensaje)}">${ICON.wa}${N.trabaja.boton}</a></div>
   </div>`;
 
-// Ubicación: datos y horario antes del mapa
+// Ubicación: mapa grande con pin rojo, estado "abierto ahora" y botones de ruta
 const mapsDir = `https://www.google.com/maps/dir/?api=1&destination=${N.lat},${N.lng}`;
+const waze = `https://waze.com/ul?ll=${N.lat},${N.lng}&navigate=yes`;
 $("#locIn").innerHTML = `${head("Ubicación", "Cómo llegar", `${N.referencia}, en ${N.distrito}.`)}
   <div class="loc">
-    <div class="info">
-      <div><h3>Dirección</h3><p>${N.direccion}</p><small>${N.distrito}, ${N.ciudad} · ${N.referencia}</small></div>
-      <div><h3>Horario</h3><table class="hours">${N.horario.map(x => `<tr class="${x.d.includes(hoy)?"today":""}"><td>${x.dias}</td><td>${h12(x.abre)} – ${h12(x.cierra)}</td></tr>`).join("")}</table></div>
-      <div><h3>Teléfonos</h3><p class="phones">${N.telefonos.map(t => `<a href="tel:${t.num}">${t.visible}</a>`).join("")}</p></div>
-      <div class="loc-btns">
-        <a class="btn btn-d" target="_blank" rel="noopener" href="${mapsDir}">${ICON.route}Cómo llegar</a>
-        <a class="btn btn-o" target="_blank" rel="noopener" href="${wa("Hola, vi su página y quiero cotizar una revisión técnica. ¿Me confirman el horario de hoy?")}">${ICON.wa}Escribir</a>
+    <div class="mapbox" id="mapbox">
+      <div class="lmap" id="lmap" role="region" aria-label="Mapa de ubicación de ${N.nombre}"></div>
+      <div class="map-tools">
+        <button class="chip" id="btnDist" type="button">${ICON.pin}¿A qué distancia estoy?</button>
+        <p class="dist" id="dist" role="status" hidden></p>
       </div>
     </div>
-    <div class="map"><iframe title="Mapa de ${N.nombre}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-      src="https://www.google.com/maps?q=${N.lat},${N.lng}&z=16&output=embed"></iframe></div>
+    <div class="loc-card">
+      <span class="status" id="status"><i></i><span>Horario</span></span>
+      <div class="addr"><b>${N.direccion}</b><small>${N.distrito}, ${N.ciudad} · ${N.referencia}</small></div>
+      <div class="nav-btns">
+        <a class="btn btn-d" target="_blank" rel="noopener" href="${mapsDir}">${ICON.route}Cómo llegar</a>
+        <a class="btn btn-o" target="_blank" rel="noopener" href="${waze}">Waze</a>
+        <a class="btn btn-o" target="_blank" rel="noopener" href="${wa("Hola, vi su página y quiero cotizar una revisión técnica. ¿Me confirman el horario de hoy?")}">${ICON.wa}Escribir</a>
+      </div>
+      <div><h4>Horario</h4><table class="hours">${N.horario.map(x => `<tr class="${x.d.includes(hoy)?"today":""}"><td>${x.dias}</td><td>${h12(x.abre)} – ${h12(x.cierra)}</td></tr>`).join("")}</table></div>
+      <div><h4>Teléfonos</h4><p class="phones">${N.telefonos.map(t => `<a href="tel:${t.num}">${t.visible}</a>`).join("")}</p></div>
+    </div>
   </div>`;
+
+// Estado "Abierto ahora / Cerrado" con la hora de Arequipa
+const minutos = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const pintarEstado = () => {
+  const { dia, min } = ahoraLima(), el = $("#status"), DN = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  const de = d => N.horario.find(x => x.d.includes(d));
+  const h = de(dia); let txt, abierto = false;
+  if (h && min >= minutos(h.abre) && min < minutos(h.cierra)) { abierto = true; txt = `Abierto ahora · cierra ${h12(h.cierra)}`; }
+  else if (h && min < minutos(h.abre)) txt = `Cerrado · abre hoy ${h12(h.abre)}`;
+  else { for (let k = 1; k <= 7; k++) { const d = (dia + k) % 7, x = de(d); if (x) { txt = `Cerrado · abre ${k === 1 ? "mañana" : "el " + DN[d]} ${h12(x.abre)}`; break; } } }
+  el.classList.toggle("closed", !abierto); el.lastElementChild.textContent = txt;
+};
+pintarEstado(); setInterval(pintarEstado, 60000);
+
+// Mapa (Leaflet + mapa claro de CARTO/OpenStreetMap). Se carga al acercarse a la sección.
+(() => {
+  const box = $("#mapbox"), el = $("#lmap"), LOCAL = [N.lat, N.lng];
+  const fallback = () => { el.innerHTML = `<iframe title="Mapa de ${N.nombre}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${N.lat},${N.lng}&z=16&output=embed"></iframe>`; $(".map-tools").hidden = true; };
+  const cargar = () => new Promise((ok, mal) => {
+    if (window.L) return ok();
+    const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+    css.integrity = "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="; css.crossOrigin = "";
+    const js = document.createElement("script"); js.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+    js.integrity = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="; js.crossOrigin = ""; js.onload = ok; js.onerror = mal;
+    document.head.append(css, js); setTimeout(() => mal("tiempo"), 10000);
+  });
+  let map, ancho = () => innerWidth >= 760;
+  const centrar = () => { map.setView(LOCAL, 15, { animate: false }); if (ancho()) map.panBy([-210, 0], { animate: false }); };
+  const iniciar = () => {
+    const tactil = matchMedia("(pointer: coarse)").matches;
+    map = L.map(el, { zoomControl: false, scrollWheelZoom: false, dragging: !tactil, tap: false, attributionControl: true });
+    L.control.zoom({ position: "topleft" }).addTo(map);
+    map.attributionControl.setPosition("bottomleft").setPrefix(false);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+    }).addTo(map);
+    const icono = L.divIcon({ className: "", iconSize: [48, 60], iconAnchor: [24, 60], tooltipAnchor: [0, -62],
+      html: `<div class="pin"><span class="pulse"></span><span class="pulse b"></span><div class="pin-in">
+        <svg viewBox="0 0 48 60" aria-hidden="true"><path d="M24 0C10.7 0 0 10.7 0 24c0 17 24 36 24 36s24-19 24-36C48 10.7 37.3 0 24 0z" fill="#e53935"/></svg>
+        <img src="${N.logo}" alt=""></div></div>` });
+    L.marker(LOCAL, { icon: icono, title: N.nombre, keyboard: true }).addTo(map)
+      .bindTooltip(`${N.nombreCorto}<small>Km 9 · Vía de Evitamiento</small>`, { permanent: true, direction: "top", className: "pin-tip", opacity: 1 })
+      .on("click", () => window.open(mapsDir, "_blank", "noopener"));
+    centrar();
+   addEventListener("resize", () => map.invalidateSize());
+  };
+  new IntersectionObserver(([e], io) => { if (!e.isIntersecting) return; io.disconnect(); cargar().then(iniciar).catch(fallback); }, { rootMargin: "800px" }).observe(box);
+
+  // ¿A qué distancia estoy? (línea recta, con permiso del visitante)
+  const out = $("#dist"), decir = t => { out.hidden = false; out.textContent = t; };
+  let yo, linea;
+  $("#btnDist").addEventListener("click", () => {
+    if (!navigator.geolocation) return decir("Tu navegador no permite ubicarte. Usa «Cómo llegar».");
+    decir("Buscando tu ubicación…");
+    navigator.geolocation.getCurrentPosition(p => {
+      const a = [p.coords.latitude, p.coords.longitude], R = 6371, rad = x => x * Math.PI / 180;
+      const dLa = rad(N.lat - a[0]), dLo = rad(N.lng - a[1]);
+      const km = 2 * R * Math.asin(Math.sqrt(Math.sin(dLa / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(N.lat)) * Math.sin(dLo / 2) ** 2));
+      decir(`Estás a ${km.toLocaleString("es-PE", { maximumFractionDigits: km < 10 ? 1 : 0 })} km en línea recta del local.`);
+      if (!map) return;
+      yo && yo.remove(); linea && linea.remove();
+      yo = L.marker(a, { icon: L.divIcon({ className: "", html: '<div class="me"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), title: "Tú" }).addTo(map);
+      linea = L.polyline([a, [N.lat, N.lng]], { color: "#e53935", weight: 3, dashArray: "6 8", opacity: .9 }).addTo(map);
+      map.fitBounds(linea.getBounds(), { paddingTopLeft: [ancho() ? 440 : 40, ancho() ? 90 : 150], paddingBottomRight: [40, 60], maxZoom: 15 });
+    }, () => decir("No pudimos ubicarte. Activa la ubicación o usa «Cómo llegar»."), { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+  });
+})();
 
 // Cierre
 $("#closeIn").innerHTML = `<div class="close">
@@ -625,7 +741,7 @@ $("#form").addEventListener("submit", e => {
 (() => {
   const fab = $("#fab");
   fab.href = wa(N.portada.mensaje); fab.innerHTML = ICON.wa;
-  const targets = () => document.querySelectorAll("main .btn, main .link, .form select, .form input, .map, .phones a, .ftr a, .src a");
+  const targets = () => document.querySelectorAll("main .btn, main .link, .form select, .form input, .map-tools .chip, .leaflet-control-zoom, .phones a, .ftr a, .src a");
   let raf = 0;
   const check = () => {
     raf = 0;
