@@ -176,8 +176,8 @@ h3{font-size:18px;font-weight:700}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.12);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .chip svg{width:18px;height:18px;color:var(--pin)}
 .chip:hover{border-color:var(--ink)}
-.dist{background:var(--ink);color:#fff;font-size:13px;font-weight:700;line-height:1.35;padding:8px 12px;border-radius:10px;max-width:230px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
-.dist[hidden]{display:none}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.on svg{color:#ff6b66}
 .pin{position:relative;width:48px;height:60px}
 .pin svg{position:absolute;inset:0;width:48px;height:60px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.28))}
 .pin img{position:absolute;left:8px;top:8px;width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:#fff}
@@ -551,8 +551,7 @@ $("#locIn").innerHTML = `${head("Ubicación", "Cómo llegar", `${N.referencia}, 
     <div class="mapbox" id="mapbox">
       <div class="lmap" id="lmap" role="region" aria-label="Mapa de ubicación de ${N.nombre}"></div>
       <div class="map-tools">
-        <button class="chip" id="btnDist" type="button">${ICON.pin}¿A qué distancia estoy?</button>
-        <p class="dist" id="dist" role="status" hidden></p>
+        <button class="chip" id="btnDist" type="button" aria-live="polite">${ICON.pin}<span>¿A qué distancia estoy?</span></button>
       </div>
     </div>
     <div class="loc-card">
@@ -617,22 +616,22 @@ pintarEstado(); setInterval(pintarEstado, 60000);
   new IntersectionObserver(([e], io) => { if (!e.isIntersecting) return; io.disconnect(); cargar().then(iniciar).catch(fallback); }, { rootMargin: "800px" }).observe(box);
 
   // ¿A qué distancia estoy? (línea recta, con permiso del visitante)
-  const out = $("#dist"), decir = t => { out.hidden = false; out.textContent = t; };
+  const btn = $("#btnDist"), decir = (t, on) => { btn.lastElementChild.textContent = t; btn.classList.toggle("on", !!on); };
   let yo, linea;
-  $("#btnDist").addEventListener("click", () => {
-    if (!navigator.geolocation) return decir("Tu navegador no permite ubicarte. Usa «Cómo llegar».");
+  btn.addEventListener("click", () => {
+    if (!navigator.geolocation) return decir("No se puede ubicarte aquí");
     decir("Buscando tu ubicación…");
     navigator.geolocation.getCurrentPosition(p => {
       const a = [p.coords.latitude, p.coords.longitude], R = 6371, rad = x => x * Math.PI / 180;
       const dLa = rad(N.lat - a[0]), dLo = rad(N.lng - a[1]);
       const km = 2 * R * Math.asin(Math.sqrt(Math.sin(dLa / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(N.lat)) * Math.sin(dLo / 2) ** 2));
-      decir(`Estás a ${km.toLocaleString("es-PE", { maximumFractionDigits: km < 10 ? 1 : 0 })} km en línea recta del local.`);
+      decir(`Estás a ${km.toLocaleString("es-PE", { maximumFractionDigits: km < 10 ? 1 : 0 })} km del local`, true); btn.title = "Distancia en línea recta";
       if (!map) return;
       yo && yo.remove(); linea && linea.remove();
       yo = L.marker(a, { icon: L.divIcon({ className: "", html: '<div class="me"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), title: "Tú" }).addTo(map);
       linea = L.polyline([a, [N.lat, N.lng]], { color: "#e53935", weight: 3, dashArray: "6 8", opacity: .9 }).addTo(map);
-      map.fitBounds(linea.getBounds(), { paddingTopLeft: [ancho() ? 440 : 40, ancho() ? 90 : 150], paddingBottomRight: [40, 60], maxZoom: 15 });
-    }, () => decir("No pudimos ubicarte. Activa la ubicación o usa «Cómo llegar»."), { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+      map.fitBounds(linea.getBounds(), { paddingTopLeft: ancho() ? [460, 110] : [140, 150], paddingBottomRight: ancho() ? [60, 60] : [60, 70], maxZoom: 15 });
+    }, () => decir("Activa tu ubicación e inténtalo"), { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
   });
 })();
 
