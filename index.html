@@ -4,328 +4,256 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Revisión técnica vehicular en Cerro Colorado, Arequipa | Leones del Sur</title>
-<meta name="description" content="Revisión técnica vehicular (CITV) en Cerro Colorado, Arequipa. Camiones, buses, camionetas, autos y taxis. Vía de Evitamiento Km 9. Cotiza por WhatsApp.">
-<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Pon tu placa y mira cuándo te toca la revisión técnica. Camiones, buses, camionetas, autos y taxis. Vía de Evitamiento Km 9, Cerro Colorado, Arequipa.">
+<meta name="theme-color" content="#ffdf1b">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_PE">
-<meta property="og:title" content="Revisión técnica vehicular en Cerro Colorado, Arequipa | Leones del Sur">
-<meta property="og:description" content="Camiones, buses, camionetas, autos y taxis. Vía de Evitamiento Km 9, Cerro Colorado. Cotiza por WhatsApp.">
-<meta property="og:image" content="https://mateobartra-arch.github.io/leones-del-sur/fotos/portada.jpg">
+<meta property="og:title" content="¿Cuándo te toca la revisión técnica? | Leones del Sur">
+<meta property="og:description" content="Pon tu placa y míralo. Vía de Evitamiento Km 9, Cerro Colorado, Arequipa.">
+<meta property="og:image" content="https://mateobartra-arch.github.io/leones-del-sur/fotos/compartir.jpg">
 <meta property="og:url" content="https://mateobartra-arch.github.io/leones-del-sur/">
 <link rel="canonical" href="https://mateobartra-arch.github.io/leones-del-sur/">
 <link rel="icon" type="image/png" href="fotos/favicon.png">
 <link rel="apple-touch-icon" href="fotos/logo-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="fotos/portada.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <style>
 :root{
-  --bg:#ffffff;
-  --bg-2:#f5f6f8;
-  --ink:#17191c;
-  --muted:#5c6370;
-  --line:#e2e5e9;
-  --accent:#f9df22;          /* amarillo del logo */
-  --accent-h:#ffe94d;
-  --pin:#e53935;             /* rojo del pin del mapa */
-  --radius:12px;
-  --btn-r:10px;
-  --shadow:0 4px 16px rgba(0,0,0,.05);
-  --head:64px;
+  --sol:#ffdf1b;        /* amarillo del logo */
+  --tinta:#141518;
+  --gris:#5d6068;
+  --linea:#e4e4e0;
+  --pin:#e53935;
   --pad:20px;
-  --sec:48px;
-  --max:1200px;
+  --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:var(--head);-webkit-text-size-adjust:100%}
-body{font-family:Lato,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg);overflow-x:hidden}
-img{display:block;max-width:100%}
-a{color:inherit}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Archivo,system-ui,sans-serif;font-size:17px;line-height:1.5;color:var(--tinta);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
 button,input,select{font:inherit;color:inherit}
-.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-h1,h2,h3{line-height:1.15;letter-spacing:-.01em}
-h1{font-size:32px;font-weight:900}
-h2{font-size:26px;font-weight:700}
-h3{font-size:18px;font-weight:700}
-.label{display:block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.label.dot::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:1px}
-.sec{padding:var(--sec) 0}
-.sec.alt{background:var(--bg-2)}
-.head{margin-bottom:24px;max-width:640px}
-.head h2{margin-top:8px}
-.head p{color:var(--muted);margin-top:8px}
-
-/* botones */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 20px;border-radius:var(--btn-r);border:1px solid transparent;font-weight:700;font-size:15px;line-height:1.2;text-decoration:none;cursor:pointer;transition:background .15s ease,border-color .15s ease,transform .1s ease;-webkit-tap-highlight-color:transparent;white-space:nowrap}
-.btn:active{transform:scale(.98)}
-.btn svg{width:20px;height:20px;flex:none}
-.btn-y{background:var(--accent);color:var(--ink)}
-.btn-y:hover{background:var(--accent-h)}
-.btn-d{background:var(--ink);color:#fff}
-.btn-d:hover{background:#2b2e33}
-.btn-o{background:#fff;color:var(--ink);border-color:var(--line)}
-.btn-o:hover{border-color:var(--ink)}
-.btn-sm{min-height:40px;padding:0 14px;font-size:14px}
-.btn-sm svg{width:18px;height:18px}
-.btn-block{width:100%}
-:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.link{font-weight:700;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;border-bottom:2px solid var(--accent);padding-bottom:1px}
-.link svg{width:18px;height:18px}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:3px}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.ancha{font-stretch:118%;font-weight:640;letter-spacing:-.035em;line-height:1.04;text-wrap:balance}
+h2.ancha{font-size:clamp(32px,4.4vw,60px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border:0;border-radius:14px;font-weight:640;font-size:16px;line-height:1.15;white-space:nowrap;transition:transform .25s var(--ease),background .2s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:21px;height:21px;flex:none}
+.btn-t{background:var(--tinta);color:#fff}
+.btn-t:hover{background:#2c2e34}
+.btn-s{background:var(--sol)}
+.btn-s:hover{background:#ffe94f}
+.btn-c{background:#f1f1ed}
+.btn-c:hover{background:#e6e6e1}
 
 /* cabecera */
-.hdr{position:fixed;inset:0 0 auto 0;height:var(--head);z-index:50;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(8px);-webkit-backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid transparent;transition:border-color .2s ease}
-.hdr.solid,.hdr.open{border-bottom-color:var(--line)}
-.hdr .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
-.brand img{width:40px;height:40px;border-radius:50%;flex:none}
-.brand b{display:block;font-weight:900;font-size:16px;line-height:1.15;white-space:nowrap}
-.brand small{display:block;font-size:12px;color:var(--muted);line-height:1.2;white-space:nowrap}
-.hdr-cta{display:none}
-.burger{position:relative;width:44px;height:44px;border:1px solid var(--line);border-radius:var(--btn-r);background:#fff;cursor:pointer;flex:none}
-.burger span{position:absolute;left:12px;top:50%;width:18px;height:2px;margin-top:-1px;background:var(--ink);border-radius:2px;transition:transform .2s ease,opacity .2s ease}
-.burger span:nth-child(1){transform:translateY(-6px)}
-.burger span:nth-child(3){transform:translateY(6px)}
-.hdr.open .burger span:nth-child(1){transform:rotate(45deg)}
-.hdr.open .burger span:nth-child(2){opacity:0}
-.hdr.open .burger span:nth-child(3){transform:rotate(-45deg)}
-.nav-desk{display:none}
-.menu{position:fixed;top:var(--head);left:0;right:0;bottom:0;background:#fff;padding:8px var(--pad) 32px;overflow:auto;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s;z-index:49}
-.hdr.open+.menu{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,transform .18s ease}
-.menu ul{list-style:none}
-.menu li a{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);font-weight:700;font-size:19px;text-decoration:none}
-.menu li a::after{content:"";width:8px;height:8px;border-top:2px solid var(--muted);border-right:2px solid var(--muted);transform:rotate(45deg)}
-.menu .btn{margin-top:24px}
-.menu-meta{margin-top:16px;color:var(--muted);font-size:14px}
+.hdr{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,color .4s}
+.hdr .wrap{height:80px;display:flex;align-items:center;gap:28px}
+.marca{display:flex;align-items:center;gap:12px;font-stretch:112%;font-weight:680;letter-spacing:-.02em;font-size:17px;line-height:1.1;margin-right:auto}
+.marca img{width:56px;height:56px}
+.hdr nav{display:none;gap:28px;font-weight:560;font-size:16px}
+.hdr nav a{padding:10px 0}
+.hdr nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.hdr .btn{min-height:46px;padding:0 18px;font-size:15px}
+.hdr.franja{background:var(--sol)}
+.hdr.franja.noche{background:#0e0f12}
+.hdr.blanca{background:#fff}
+.hdr.noche{color:#fff}
+.hdr.noche .btn{background:var(--sol);color:var(--tinta)}
 
-/* portada */
-.hero{padding:calc(var(--head) + 28px) 0 var(--sec)}
-.hero-grid{display:grid;gap:28px}
-.hero h1{margin:12px 0 12px}
-.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--accent) 62%,var(--accent) 92%,transparent 92%)}
-.hero-txt>p{color:var(--muted);font-size:16px;max-width:40ch}
-.hero .btn{margin-top:22px}
-.hero-meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px;font-size:14px;color:var(--muted)}
-.hero-meta span{display:inline-flex;align-items:center;gap:6px}
-.hero-meta svg{width:18px;height:18px;color:var(--ink)}
-.hero-pic{position:relative}
-.hero-pic>img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:35% 60%;border-radius:var(--radius)}
-.badge{position:absolute;left:14px;bottom:-22px;width:76px;height:76px;border-radius:50%;background:#fff;padding:4px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
-.badge img{width:100%;height:100%;border-radius:50%}
+/* escenario 3D */
+.stage{position:relative;background:var(--sol);transition:background .6s ease,color .5s ease}
+.stage.noche{background:#0e0f12;color:#fff}
+.riel{position:absolute;inset:0}
+.lienzo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.lienzo canvas,.lienzo img{width:100%;height:100%;display:block}
+.lienzo img{object-fit:contain;padding:120px 20px 260px}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;padding:88px 0 20px;pointer-events:none}
+.hero .wrap>*{pointer-events:auto}
+.hero>.wrap{flex:1;display:flex;flex-direction:column}
+.pregunta{font-size:clamp(34px,4.5vw,62px)}
+.intro{width:max-content;max-width:100%;pointer-events:none!important}
+.intro h1{font-size:16px;font-weight:480;line-height:1.4;margin-top:10px;max-width:30ch}
+.aire{flex:1;min-height:200px;cursor:grab;touch-action:pan-y}
+.aire:active{cursor:grabbing}
+.tipos{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--pad)) 10px;padding:3px var(--pad)}
+.tipos::-webkit-scrollbar{display:none}
+.tipos button{flex:none;min-height:44px;padding:0 15px;border:0;border-radius:12px;background:transparent;font-weight:600;font-size:16px;transition:background .25s,color .25s}
+.tipos button:hover{background:rgba(20,21,24,.09)}
+.tipos button[aria-pressed=true]{background:var(--tinta);color:#fff}
 
-/* vehículos */
-.v-track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:4px var(--pad) 18px;margin:0 calc(-1 * var(--pad));scrollbar-width:none;position:relative;overscroll-behavior-x:contain}
-.v-track::-webkit-scrollbar{display:none}
-.vcard{flex:0 0 240px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
-.vcard img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:var(--bg-2)}
-.vcard-b{padding:16px;display:flex;flex-direction:column;gap:4px;flex:1}
-.vcard p{color:var(--muted);font-size:14px;line-height:1.5;flex:1}
-.vcard .btn{margin-top:12px;align-self:flex-start}
-.dots{display:flex;justify-content:center;gap:8px}
-.dots button{width:8px;height:8px;border-radius:4px;border:0;background:#c9ced6;padding:0;cursor:pointer;transition:width .2s ease,background .2s ease}
-.dots button.on{width:22px;background:var(--ink)}
-.dots button::before{content:"";display:block;width:32px;height:32px;margin:-12px 0 0 -12px}
+/* panel de consulta */
+.panel{background:#fff;color:var(--tinta);border-radius:22px;padding:14px;box-shadow:0 24px 60px -18px rgba(80,62,0,.42)}
+.fila{display:grid;grid-template-columns:1fr 1.15fr;gap:10px;align-items:stretch}
+.placa{grid-column:1/-1;position:relative;display:block;height:92px;border:4px solid var(--tinta);border-radius:13px;background:linear-gradient(#fff,#f3f3f0);cursor:text;overflow:hidden}
+.placa span{position:absolute;top:5px;left:0;right:0;text-align:center;font-size:12px;font-weight:760;letter-spacing:.34em;text-indent:.34em;line-height:1.2}
+.placa::before{content:"";position:absolute;left:12px;top:8px;width:22px;height:13px;background:linear-gradient(90deg,#d91023 33.3%,#fff 33.3% 66.6%,#d91023 66.6%);box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.placa input{position:absolute;inset:16px 0 0;width:100%;border:0;background:none;text-align:center;text-transform:uppercase;font-stretch:78%;font-weight:700;font-size:56px;line-height:1;letter-spacing:.045em;outline:0}
+.placa input::placeholder{color:#c9c9c4;opacity:1}
+.placa:focus-within{box-shadow:0 0 0 4px var(--sol)}
+.campo{position:relative;display:block;min-height:58px;background:#f1f1ed;border-radius:13px}
+.campo span{position:absolute;left:15px;top:8px;font-size:13px;color:var(--gris);line-height:1.2;pointer-events:none}
+.campo select{width:100%;height:100%;min-height:58px;border:0;border-radius:13px;background:none;padding:20px 30px 2px 15px;font-weight:620;font-size:17px;appearance:none;-webkit-appearance:none;cursor:pointer;text-overflow:ellipsis}
+.campo::after{content:"";position:absolute;right:15px;top:50%;width:8px;height:8px;border:solid var(--tinta);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.fila .btn{grid-column:1/-1;min-height:58px}
+.campo.solo{grid-column:1/-1}
+.error{color:#b3261e;font-weight:600;font-size:15px;padding:8px 4px 0}
+.resp{display:grid;gap:14px;padding:6px}
+.resp .dice{font-size:16px;color:var(--gris)}
+.resp .fecha{font-size:clamp(34px,4.6vw,62px);display:block;color:var(--tinta);margin:2px 0}
+.resp .mal{color:var(--pin)}
+.resp .acc{display:flex;flex-wrap:wrap;gap:8px}
+.resp .acc .btn{flex:1 1 auto}
+.entra{animation:entra .55s var(--ease) both}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}}
+.nota{font-size:13px;line-height:1.4;margin-top:10px;opacity:.82}
+.nota a{text-decoration:underline;text-underline-offset:3px}
 
-/* empresa */
-.facts{display:grid;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
-.fact{display:flex;gap:14px;align-items:flex-start;padding:16px}
-.fact+.fact{border-top:1px solid var(--line)}
-.ic{flex:none;width:40px;height:40px;border-radius:10px;background:var(--bg-2);display:grid;place-items:center;color:var(--ink)}
-.ic svg{width:22px;height:22px}
-.fact h3{font-size:16px;margin-bottom:2px}
-.fact p{color:var(--muted);font-size:14px;line-height:1.5}
-.src{margin-top:14px;font-size:14px;color:var(--muted)}
-.src a{color:var(--ink);font-weight:700}
+/* pasos: qué revisamos */
+.paso{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;padding:0 0 64px;pointer-events:none}
+.paso h2{font-size:clamp(38px,6vw,88px)}
+.paso p{font-size:clamp(18px,1.6vw,23px);margin-top:12px;max-width:26ch;line-height:1.35}
 
-/* por qué */
-.why{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.why-c{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
-.why-c .ic{margin-bottom:12px;background:#fff8c7}
-.why-c h3{font-size:16px;margin-bottom:4px}
-.why-c p{color:var(--muted);font-size:14px;line-height:1.5}
-
-/* servicios extra */
-.svc{display:grid;gap:12px}
-.svc-i{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
-.svc-i p{color:var(--muted);font-size:14px;line-height:1.5;margin-top:2px}
-.tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.tags li{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--bg-2);color:var(--ink)}
-.svc-i .by{font-size:13px;margin-top:10px}
-.svc-i .link{margin-top:12px}
-
-/* trabaja con nosotros */
-.join{display:grid;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-.join img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.join-b{padding:20px 16px 20px}
-.join-b h2{margin:8px 0 6px}
-.join-b p{color:var(--muted)}
-.join-b .btn{margin-top:18px}
-
-/* ubicación: mapa grande con pin rojo + tarjeta */
+/* ubicación */
+.sec{padding:88px 0}
+.loc-t{display:grid;gap:12px;margin-bottom:28px}
+.loc-t p{color:var(--gris);font-size:18px}
 .loc{position:relative}
-.mapbox{position:relative;height:380px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#eef0f3;box-shadow:var(--shadow);isolation:isolate}
+.mapbox{position:relative;height:430px;overflow:hidden;background:#eceded;isolation:isolate}
 .lmap{position:absolute;inset:0;z-index:0}
 .lmap iframe{width:100%;height:100%;border:0}
-.lmap.leaflet-container{font-family:Lato,system-ui,sans-serif;background:#eef0f3}
-.lmap .leaflet-tile-pane{filter:saturate(.18) brightness(1.04) contrast(.95)}   /* mapa casi gris: el pin rojo resalta */
-.lmap .leaflet-bar a{width:36px;height:36px;line-height:36px;font-size:20px;color:var(--ink)}
-.lmap .leaflet-bar{border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12);border-radius:10px;overflow:hidden}
-.leaflet-control-attribution{font-size:10px}
-.map-tools{position:absolute;z-index:800;right:12px;top:12px;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
-.map-tools>*{pointer-events:auto}
-.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.12);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.chip svg{width:18px;height:18px;color:var(--pin)}
-.chip:hover{border-color:var(--ink)}
-.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-.chip.on svg{color:#ff6b66}
-.pin{position:relative;width:48px;height:60px}
-.pin svg{position:absolute;inset:0;width:48px;height:60px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.28))}
-.pin img{position:absolute;left:8px;top:8px;width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:#fff}
-.pin-in{position:absolute;inset:0;animation:drop .7s cubic-bezier(.3,1.6,.6,1) both}
-.pulse{position:absolute;left:50%;bottom:0;width:20px;height:20px;margin:0 0 -10px -10px;border-radius:50%;background:rgba(229,57,53,.5);animation:pulse 2s ease-out infinite}
-.pulse.b{animation-delay:1s}
-@keyframes pulse{0%{transform:scale(.3);opacity:1}100%{transform:scale(4.2);opacity:0}}
-@keyframes drop{0%{transform:translateY(-40px);opacity:0}100%{transform:none;opacity:1}}
-.lmap .leaflet-tooltip.pin-tip{font-family:Lato,system-ui,sans-serif;background:#fff;border:0;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.16);padding:8px 12px;font-weight:900;font-size:14px;line-height:1.25;color:var(--ink);white-space:nowrap}
-.leaflet-tooltip.pin-tip small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.leaflet-tooltip-top.pin-tip::before{border-top-color:#fff}
-.me{width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(26,115,232,.22),0 2px 6px rgba(0,0,0,.3)}
-.loc-card{position:relative;z-index:2;margin:-32px 10px 0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 12px 32px rgba(0,0,0,.10);padding:20px 16px;display:grid;gap:18px}
-.status{justify-self:start;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;background:#e8f7ee;color:#13723a}
-.status i{position:relative;width:8px;height:8px;border-radius:50%;background:#1faa59}
-.status i::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:pulse 1.8s ease-out infinite}
-.status.closed{background:#fdeceb;color:#b3261e}
-.status.closed i{background:var(--pin)}
-.status.closed i::after{animation:none}
-.addr b{display:block;font-size:19px;line-height:1.25}
-.addr small{display:block;color:var(--muted);font-size:14px;margin-top:4px}
-.nav-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.nav-btns .btn-d{grid-column:1/-1}
-.loc-card h4{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-.hours{width:100%;border-collapse:collapse;font-size:15px}
-.hours td{padding:6px 0;border-bottom:1px solid var(--line)}
-.hours tr:last-child td{border-bottom:0}
-.hours td:last-child{text-align:right;font-weight:700;white-space:nowrap}
-.hours tr.today td{font-weight:900}
-.hours tr.today td:first-child::after{content:"Hoy";margin-left:8px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--accent);vertical-align:1px}
-.phones{display:flex;flex-wrap:wrap;gap:6px 16px}
-.phones a{font-weight:700;text-decoration:none;border-bottom:2px solid var(--accent)}
+.lmap.leaflet-container{font-family:Archivo,system-ui,sans-serif;background:#eceded}
+.lmap .leaflet-tile-pane{filter:grayscale(1) brightness(1.06) contrast(.92)}
+.lmap .leaflet-bar{border:0;box-shadow:0 6px 18px rgba(0,0,0,.14);border-radius:12px;overflow:hidden}
+.lmap .leaflet-bar a{width:44px;height:44px;line-height:44px;font-size:20px;color:var(--tinta)}
+.map-tools{position:absolute;z-index:800;right:14px;top:14px}
+.chip{min-height:44px;padding:0 17px;border:0;border-radius:12px;background:#fff;font-weight:640;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.14);transition:background .25s,color .25s}
+.chip.on{background:var(--tinta);color:#fff}
+.pin{position:relative;width:64px;height:80px}
+.pin svg{position:absolute;inset:0;width:64px;height:80px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.28))}
+.pin b{z-index:300;position:absolute;left:8px;top:8px;width:48px;height:48px;border-radius:50%;background:#fff center/cover}
+.pin-in{position:absolute;inset:0}
+.cae .pin-in{animation:cae .8s cubic-bezier(.3,1.5,.6,1) both}
+.pulso{position:absolute;left:50%;bottom:0;width:26px;height:26px;margin:0 0 -13px -13px;border-radius:50%;background:rgba(229,57,53,.5);animation:pulso 2.4s ease-out infinite}
+@keyframes pulso{0%{transform:scale(.3);opacity:1}100%{transform:scale(4.6);opacity:0}}
+@keyframes cae{0%{transform:translateY(-120px);opacity:0}}
+.yo{width:20px;height:20px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 7px rgba(26,115,232,.22)}
+.tarjeta{position:relative;z-index:2;margin:-44px var(--pad) 0;background:#fff;border-radius:22px;box-shadow:0 24px 60px -20px rgba(0,0,0,.3);padding:22px;display:grid;gap:20px}
+.estado{display:flex;align-items:center;gap:10px;font-weight:640}
+.estado i{width:11px;height:11px;border-radius:50%;background:#16a34a;flex:none}
+.estado.cerrado i{background:var(--pin)}
+.dir b{display:block;font-size:21px;line-height:1.25;font-weight:660;letter-spacing:-.01em}
+.dir span{color:var(--gris);display:block;margin-top:4px}
+.rutas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.horas{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+.horas td{padding:8px 0;border-top:1px solid var(--linea)}
+.horas td:last-child{text-align:right;white-space:nowrap}
+.horas .hoy td{font-weight:700}
+.tels{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:600}
+.tels a{padding:6px 0;text-decoration:underline;text-decoration-color:var(--sol);text-decoration-thickness:3px;text-underline-offset:5px}
 
-/* cierre */
-.close{background:var(--accent);border-radius:var(--radius);padding:28px 20px}
-.close .label{color:var(--ink);opacity:.75}
-.close h2{margin:8px 0 6px}
-.close p{color:#3d3a1a}
-.form{display:grid;gap:12px;margin-top:20px}
-.field label{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
-.field select,.field input{width:100%;height:48px;border-radius:var(--btn-r);border:1px solid rgba(23,25,28,.25);background:#fff;padding:0 14px;font-size:16px;appearance:none;-webkit-appearance:none}
-.field select{background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
-.field select:focus,.field input:focus{outline:2px solid var(--ink);outline-offset:1px}
-.form .btn{margin-top:4px}
-.form-note{font-size:13px;color:#3d3a1a;margin-top:10px}
+/* servicios */
+.serv{border-top:2px solid var(--tinta);margin-top:36px}
+.serv a{display:grid;gap:6px 32px;grid-template-columns:1fr auto;align-items:center;padding:26px 0;border-bottom:1px solid var(--linea);transition:padding .4s var(--ease),background .25s}
+.serv b{font-size:clamp(22px,2.6vw,34px);font-weight:640;font-stretch:110%;letter-spacing:-.025em;line-height:1.1}
+.serv span{grid-column:1;color:var(--gris);max-width:62ch}
+.serv svg{width:30px;height:30px;grid-row:1/3;grid-column:2;transition:transform .4s var(--ease)}
+@media (hover:hover){.serv a:hover{background:var(--sol);padding-left:22px;padding-right:22px}.serv a:hover span{color:var(--tinta)}.serv a:hover svg{transform:translateX(6px)}}
+.formal{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:56px;font-size:16px}
+.formal dt{color:var(--gris)}
+.formal dd{font-weight:620;line-height:1.35}
+.formal a{text-decoration:underline;text-underline-offset:4px}
+
+/* camión plataforma */
+.plat{background:var(--sol);overflow:hidden;padding:72px 0 0}
+.plat .wrap{display:grid;gap:8px}
+.plat p{font-size:19px;margin:14px 0 24px;max-width:30ch}
+.plat img{width:100%;max-width:none;margin:12px 0 40px}
 
 /* pie */
-.ftr{background:var(--ink);color:#b8bdc6;padding:48px 0 96px;font-size:14px;margin-top:var(--sec)}
-.ftr-top{display:flex;align-items:center;gap:12px;margin-bottom:24px}
-.ftr-top img{width:52px;height:52px;border-radius:50%}
-.ftr-top b{display:block;color:#fff;font-size:16px}
-.ftr-grid{display:grid;gap:20px}
-.ftr h4{color:#fff;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
-.ftr a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25)}
-.ftr a:hover{color:#fff}
-.ftr-bottom{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:#8b919b}
+.ftr{background:var(--tinta);color:#fff;padding:72px 0 110px}
+.ftr .num{display:inline-block;font-size:clamp(44px,10.6vw,158px);color:var(--sol);white-space:nowrap;margin:6px 0 44px;font-variant-numeric:tabular-nums}
+.ftr .num:hover{color:#fff}
+.datos{display:grid;gap:26px;color:#b9bbc2;font-size:16px}
+.datos img{width:84px;height:84px}
+.datos b{color:#fff;font-weight:640}
+.datos a:hover{color:#fff}
+.datos a{overflow-wrap:anywhere}
 
 /* WhatsApp flotante */
-.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:52px;height:52px;border-radius:50%;background:var(--accent);color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.18);transition:opacity .2s ease,transform .2s ease;text-decoration:none}
-.fab svg{width:26px;height:26px}
-.fab.hide{opacity:0;transform:scale(.7);pointer-events:none}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:58px;height:58px;border-radius:50%;background:var(--tinta);color:var(--sol);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.28);transition:opacity .25s,transform .35s var(--ease)}
+.fab svg{width:29px;height:29px}
+.fab.no{opacity:0;transform:scale(.6);pointer-events:none;visibility:hidden}
+.noche~.fab,.fab.claro{background:var(--sol);color:var(--tinta)}
 
-/* tablet y escritorio */
-@media (min-width:760px){
-  :root{--pad:48px;--sec:80px;--head:80px}
-  body{font-size:17px}
-  h1{font-size:44px}
-  h2{font-size:36px}
-  h3{font-size:22px}
-  .label{font-size:12px}
-  .head{margin-bottom:32px}
-  .btn{min-height:52px;font-size:16px}
-  .btn-sm{min-height:42px;font-size:14px}
-  .brand img{width:48px;height:48px}
-  .brand b{font-size:18px}
-  .hero{padding-top:calc(var(--head) + 48px)}
-  .hero-txt>p{font-size:17px}
-  .badge{width:96px;height:96px;left:20px;bottom:-26px}
-  .vcard{flex-basis:280px}
-  .facts{grid-template-columns:1fr 1fr}
-  .fact{padding:24px}
-  .fact+.fact{border-top:0}
-  .fact:nth-child(n+3){border-top:1px solid var(--line)}
-  .fact:nth-child(even){border-left:1px solid var(--line)}
-  .why{gap:24px}
-  .why-c{padding:24px}
-  .svc{grid-template-columns:1fr 1fr;gap:24px}
-  .svc-i{padding:24px}
-  .join{grid-template-columns:1.1fr 1fr;align-items:center}
-  .join img{height:100%;aspect-ratio:auto;min-height:300px}
-  .join-b{padding:40px}
-  .mapbox{height:620px}
-  .lmap .leaflet-top.leaflet-left{left:404px}
-  .loc-card{position:absolute;left:24px;top:24px;width:380px;margin:0;padding:24px;max-height:calc(100% - 48px);overflow:auto}
-  .map-tools{right:20px;top:20px}
-  .close{padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-  .form{margin-top:0}
-  .ftr{padding-bottom:56px}
-  .ftr-grid{grid-template-columns:1.4fr 1fr 1fr}
+@media (max-width:380px){.tipos button{padding:0 12px;font-size:15px}}
+@media (max-width:899px){.campo select{font-size:16px;padding-right:22px}.intro h1{font-size:15px;margin-top:6px}.hdr .wrap{height:72px}.hero{padding-top:78px;padding-bottom:12px}.hero .nota{margin-top:8px;font-size:12px}}
+@media (min-width:900px){
+  .lienzo img{padding:170px 48px 250px 24%}
+  :root{--pad:48px}
+  .hdr nav{display:flex}
+  .hero{padding:112px 0 24px}
+  .tipos{margin:0 0 12px;padding:3px 0}
+  .tipos button{padding:0 20px;font-size:17px}
+  .panel{padding:16px;border-radius:26px}
+  .fila{grid-template-columns:minmax(270px,1.25fr) 1fr 1fr auto}
+  .fila.sin{grid-template-columns:minmax(270px,1.25fr) 1fr auto}
+  .fila .placa,.campo.solo{grid-column:auto}
+  .fila .btn{grid-column:auto;padding:0 34px;font-size:18px}
+  .fila.ult{grid-template-columns:1fr 1fr auto}
+  .campo select{min-height:92px;font-size:20px;padding:26px 34px 6px 20px}
+  .campo span{left:20px;top:17px;font-size:14px}
+  .resp{grid-template-columns:1fr auto;align-items:center;padding:8px 10px;gap:28px}
+  .resp .acc{justify-content:flex-end;max-width:520px}
+  .paso{align-items:center;padding:0}
+  .paso h2{max-width:7.5em}
+  .paso .wrap{padding-right:50%}
+  .sec{padding:130px 0}
+  .loc-t{grid-template-columns:1fr auto;align-items:end;margin-bottom:40px}
+  .mapbox{height:720px}
+  .tarjeta{position:absolute;left:max(var(--pad),calc((100vw - 1320px)/2 + var(--pad)));top:50%;transform:translateY(-50%);width:400px;margin:0;padding:28px}
+  .map-tools{right:var(--pad);top:24px}
+  .formal{grid-template-columns:repeat(4,1fr)}
+  .plat{padding:0}
+  .plat .wrap{grid-template-columns:1fr 1.35fr;align-items:center}
+  .plat img{width:108%;margin:48px -8% 40px 0}
+  .ftr{padding:110px 0 64px}
+  .datos{grid-template-columns:auto auto auto auto;justify-content:space-between;gap:40px}
 }
-@media (min-width:1024px){
-  h1{font-size:52px}
-  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center}
-  .nav-desk{display:flex;gap:28px;margin-left:auto}
-  .nav-desk a{font-weight:700;font-size:15px;text-decoration:none;color:var(--muted)}
-  .nav-desk a:hover{color:var(--ink)}
-  .hdr-cta{display:inline-flex;margin-left:12px}
-  .burger{display:none}
-  .v-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;overflow:visible;margin:0;padding:4px 0 0}
-  .vcard{flex:none}
-  .dots{display:none}
-  .facts{grid-template-columns:repeat(4,1fr)}
-  .fact{flex-direction:column;gap:12px}
-  .fact:nth-child(n+3){border-top:0}
-  .fact+.fact{border-left:1px solid var(--line)}
-  .why{grid-template-columns:repeat(4,1fr)}
-}
-@media (prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-}
+@media (min-width:900px) and (max-height:760px){.hero{padding-top:92px}.pregunta{font-size:44px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-
-<header class="hdr" id="hdr">
-  <div class="wrap">
-    <a class="brand" href="#inicio" id="brand"></a>
-    <nav class="nav-desk" id="navDesk" aria-label="Secciones"></nav>
-    <a class="btn btn-y btn-sm hdr-cta" id="hdrWa" target="_blank" rel="noopener"></a>
-    <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-  </div>
-</header>
-<div class="menu" id="menu" role="dialog" aria-label="Menú"></div>
+<header class="hdr" id="hdr"><div class="wrap">
+  <a class="marca" href="#inicio"><img src="fotos/logo-192.png" alt="" width="56" height="56"><span>Leones<br>del Sur</span></a>
+  <nav aria-label="Secciones"><a href="#revisamos">Qué revisamos</a><a href="#ubicacion">Ubicación</a><a href="#servicios">Servicios</a></nav>
+  <a class="btn btn-t" href="#ubicacion">Cómo llegar</a>
+</div></header>
 
 <main>
-  <section class="hero" id="inicio"><div class="wrap hero-grid" id="heroIn"></div></section>
-  <section class="sec alt" id="vehiculos"><div class="wrap" id="vehIn"></div></section>
-  <section class="sec" id="empresa"><div class="wrap" id="trustIn"></div></section>
-  <section class="sec alt" id="por-que"><div class="wrap" id="whyIn"></div></section>
-  <section class="sec" id="servicios"><div class="wrap" id="extraIn"></div></section>
-  <section class="sec alt" id="trabaja"><div class="wrap" id="joinIn"></div></section>
-  <section class="sec" id="ubicacion"><div class="wrap" id="locIn"></div></section>
-  <section id="cotizar"><div class="wrap" id="closeIn"></div></section>
+  <div class="stage" id="stage">
+    <div class="riel"><div class="lienzo" id="lienzo" aria-hidden="true"><canvas id="c3d"></canvas></div></div>
+    <section class="hero" id="inicio"><div class="wrap">
+      <div class="intro"><p class="pregunta ancha">¿Cuándo te toca?</p><h1>Revisión técnica vehicular en Cerro&nbsp;Colorado, Arequipa</h1></div>
+      <div class="aire" id="aire"></div>
+      <div class="tipos" id="tipos" role="group" aria-label="Tipo de vehículo"></div>
+      <div class="panel" id="panel" aria-live="polite"></div>
+      <p class="nota" id="nota"></p>
+    </div></section>
+    <div id="revisamos"></div>
+  </div>
+  <section class="sec" id="ubicacion" style="padding-bottom:0"></section>
+  <section class="sec" id="servicios"><div class="wrap" id="servIn"></div></section>
+  <section class="plat" id="trabaja"><div class="wrap" id="platIn"></div></section>
 </main>
-
 <footer class="ftr"><div class="wrap" id="ftrIn"></div></footer>
-
-<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"></a>
+<a class="fab no" id="fab" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"></a>
 
 <script>
 /* =====================================================================
@@ -334,429 +262,231 @@ h3{font-size:18px;font-weight:700}
    afiche publicado en su Facebook y ficha de Google Maps.
    ===================================================================== */
 const NEGOCIO = {
-  nombre: "Revisiones Técnicas Leones del Sur",
-  nombreCorto: "Leones del Sur",
-  sede: "Vía Evitamiento",
-  razonSocial: "C.I.T.V. LEONES DEL SUR S.A.C.",
-  ruc: "20601323321",
-  rubro: "Centro de Inspección Técnica Vehicular",
-  logo: "fotos/logo.webp",
-  url: "https://mateobartra-arch.github.io/leones-del-sur/",
+  nombre: "Revisiones Técnicas Leones del Sur", nombreCorto: "Leones del Sur", sede: "Vía Evitamiento",
+  razonSocial: "C.I.T.V. LEONES DEL SUR S.A.C.", ruc: "20601323321", rubro: "Centro de Inspección Técnica Vehicular",
+  logo: "fotos/logo.webp", url: "https://mateobartra-arch.github.io/leones-del-sur/",
   facebook: "https://www.facebook.com/profile.php?id=100050279696206",
-
-  whatsapp: "51959616102",                   // dato entregado por el cliente (demo)
-  whatsappVisible: "959 616 102",
-  telefonos: [
-    { num: "+51932103942", visible: "932 103 942", nota: "Celular (Facebook)" },
-    { num: "+51992449352", visible: "992 449 352", nota: "Celular (afiche)" },
-    { num: "+5154696566",  visible: "(054) 696 566", nota: "Fijo (afiche)" }
-  ],
+  whatsapp: "51959616102", whatsappVisible: "959 616 102",       // número de la demo
+  telefonos: [{ num: "+51932103942", visible: "932 103 942" }, { num: "+51992449352", visible: "992 449 352" }, { num: "+5154696566", visible: "(054) 696 566" }],
   correo: "citv.informes.evitamiento@leonesdelsur.net",
-
-  direccion: "Vía de Evitamiento Km 9, Lote 2 (Carretera a Yura)",
-  referencia: "Entre el Grifo Espinar y Femaco",
-  distrito: "Cerro Colorado",
-  ciudad: "Arequipa",
-  region: "Arequipa",
-  codigoPostal: "04017",
-  lat: -16.3442926,
-  lng: -71.5819197,
-
-  // Horario del afiche publicado en su Facebook (Google Maps muestra otro: ver lista de pendientes)
+  direccion: "Vía de Evitamiento Km 9, Lote 2 (Carretera a Yura)", referencia: "Entre el Grifo Espinar y Femaco",
+  distrito: "Cerro Colorado", ciudad: "Arequipa", region: "Arequipa", codigoPostal: "04017", lat: -16.3442926, lng: -71.5819197,
+  // Horario del afiche de su Facebook (Google Maps muestra otro: por confirmar)
   horario: [
     { dias: "Lunes a viernes", abre: "07:00", cierra: "21:00", d: [1,2,3,4,5] },
-    { dias: "Sábado",          abre: "07:00", cierra: "19:00", d: [6] },
-    { dias: "Domingo",         abre: "08:00", cierra: "14:00", d: [0] }
+    { dias: "Sábado", abre: "07:00", cierra: "19:00", d: [6] },
+    { dias: "Domingo", abre: "08:00", cierra: "14:00", d: [0] }
   ],
-
-  portada: {
-    eyebrow: "CITV · Vía Evitamiento",
-    titulo: "Revisión técnica vehicular en <em>Cerro Colorado</em>, Arequipa",
-    apoyo: "Camiones, buses, camionetas, autos y taxis. Km 9 de la Vía de Evitamiento.",
-    boton: "Cotizar por WhatsApp",
-    mensaje: "Hola, vi su página y quiero cotizar una revisión técnica.",
-    foto: "fotos/portada.jpg"
-  },
-
-  categorias: [
-    { id: "camiones",    titulo: "Camiones",    foto: "fotos/camiones.jpg",    posicion: "60% 55%",
-      texto: "Camiones de carga y vehículos pesados.", objeto: "mi camión" },
-    { id: "buses",       titulo: "Buses",       foto: "fotos/buses.jpg",       posicion: "50% 50%",
-      texto: "Buses de transporte de pasajeros.", objeto: "mi bus" },
-    { id: "camionetas",  titulo: "Camionetas",  foto: "fotos/camionetas.jpg",  posicion: "60% 55%",
-      texto: "Camionetas pick-up, SUV y rurales.", objeto: "mi camioneta" },
-    { id: "automoviles", titulo: "Automóviles", foto: "fotos/automoviles.jpg", posicion: "35% 60%",
-      texto: "Autos particulares.", objeto: "mi auto" },
-    { id: "taxis",       titulo: "Taxis",       foto: "fotos/taxis.jpg",       posicion: "70% 20%",
-      texto: "Taxis y autos de servicio.", objeto: "mi taxi" }
+  mensaje: "Hola, vi su página y quiero cotizar una revisión técnica.",
+  revisamos: [
+    ["Frenos y llantas", "Que frene parejo y agarre bien la pista."],
+    ["Dirección y suspensión", "Que responda al timón y no baile en cada bache."],
+    ["Luces", "Que veas y que te vean."],
+    ["Emisiones", "Que los gases estén dentro del límite."]
   ],
-
-  // Datos verificables en SUNAT.
-  confianza: {
-    titulo: "Empresa formal",
-    apoyo: "Datos públicos que puedes revisar tú mismo.",
-    tarjetas: [
-      { icono: "doc",   titulo: "RUC 20601323321", texto: "C.I.T.V. Leones del Sur S.A.C. · Activo y habido en SUNAT." },
-      { icono: "star",  titulo: "Buen contribuyente", texto: "Incorporada al Régimen de Buenos Contribuyentes de SUNAT." },
-      { icono: "pin",   titulo: "Local registrado", texto: "Establecimiento declarado en Vía de Evitamiento Km 9, Cerro Colorado." },
-      { icono: "receipt", titulo: "Factura o boleta", texto: "Emite comprobantes electrónicos." }
-    ],
-    fuente: { texto: "Fuente: Consulta RUC de SUNAT", url: "https://e-consultaruc.sunat.gob.pe/cl-ti-itmrconsruc/FrameCriterioBusquedaWeb.jsp" }
-  },
-
-  razones: [
-    { icono: "truck", titulo: "Livianos y pesados", texto: "Camiones, buses, camionetas, autos y taxis en un mismo local." },
-    { icono: "cal",   titulo: "Abierto toda la semana", texto: "De lunes a domingo. Revisa el horario de cada día más abajo." },
-    { icono: "pin",   titulo: "Fácil de llegar", texto: "Km 9 de la Vía de Evitamiento, entre el Grifo Espinar y Femaco." },
-    { icono: "chat",  titulo: "Consulta antes de venir", texto: "Escríbenos por WhatsApp y resuelve tus dudas sin hacer cola." }
+  // [CONFIRMAR con el dueño] Servicios que su Facebook publicita junto a empresas aliadas
+  servicios: [
+    { t: "Certificados de conformidad", d: "Bonificación de peso, fabricación, modificación, montaje y hermeticidad. Con SGM Ingenieros E.I.R.L.", m: "Hola, vi su página y quiero información sobre certificados de conformidad." },
+    { t: "Examen psicosomático", d: "Para sacar o revalidar tu brevete. Con Policlínico Jesús de la Divina Misericordia.", m: "Hola, vi su página y quiero información sobre el examen psicosomático para brevete." }
   ],
-
-  // [CONFIRMAR con el dueño] Servicios que la página de Facebook publicita con el mismo WhatsApp.
-  servicios: {
-    titulo: "También te ayudamos con",
-    apoyo: "Servicios que publicitamos junto a empresas aliadas. Pregunta por WhatsApp.",
-    items: [
-      { icono: "cert", titulo: "Certificados de conformidad",
-        texto: "Para vehículos que cambian de característica o llevan equipos especiales.",
-        etiquetas: ["Bonificación de peso", "Fabricación", "Modificación", "Montaje", "Hermeticidad"],
-        por: "Con SGM Ingenieros E.I.R.L.",
-        mensaje: "Hola, vi su página y quiero información sobre certificados de conformidad." },
-      { icono: "med", titulo: "Examen psicosomático",
-        texto: "Requisito para sacar o revalidar tu brevete.",
-        etiquetas: ["Brevete", "Revalidación"],
-        por: "Con Policlínico Jesús de la Divina Misericordia",
-        mensaje: "Hola, vi su página y quiero información sobre el examen psicosomático para brevete." }
-    ]
-  },
-
-  trabaja: {
-    eyebrow: "Trabaja con nosotros",
-    titulo: "¿Tienes un camión plataforma?",
-    texto: "Trabaja con nosotros. Escríbenos por WhatsApp y conversamos.",
-    boton: "Escríbenos",
-    foto: "fotos/plataforma.jpg",
-    mensaje: "Hola, vi su página. Tengo un camión plataforma y quiero trabajar con ustedes."
-  },
-
-  cierre: {
-    titulo: "Cotiza tu revisión",
-    apoyo: "Elige tu vehículo y te respondemos por WhatsApp.",
-    tipos: ["Camión", "Bus", "Camioneta", "Automóvil", "Taxi", "Otro vehículo"],
-    extraLabel: "Placa (opcional)",
-    extraPlaceholder: "Ej.: ABC-123",
-    boton: "Enviar por WhatsApp"
-  }
+  trabaja: { t: "¿Tienes un camión plataforma?", d: "Trabaja con nosotros. Escríbenos y conversamos.", m: "Hola, vi su página. Tengo un camión plataforma y quiero trabajar con ustedes." },
+  sunat: "https://e-consultaruc.sunat.gob.pe/cl-ti-itmrconsruc/FrameCriterioBusquedaWeb.jsp"
 };
 
-/* ---------------------- utilidades ---------------------- */
-const $ = s => document.querySelector(s);
-const wa = msg => `https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent(msg)}`;
+/* =====================================================================
+   REGLAS de la inspección técnica
+   Frecuencia: D.S. 025-2008-MTC, art. 8 (cuadro modificado por D.S. 024-2009-MTC).
+   "desde" = año de antigüedad de la primera revisión, contado desde el año
+   siguiente al de fabricación. "cada" = meses de vigencia del certificado.
+   Mes de la primera: último dígito de la placa (cronograma que publica Sutran).
+   ===================================================================== */
+const VEHICULOS = {
+  camion:     { n: "Camión", mi: "mi camión", usos: [["Carga general", 3, 12], ["Carga peligrosa", 2, 6]] },
+  bus:        { n: "Bus", mi: "mi bus", usos: [["Pasajeros", 3, 6, 20], ["Particular", 3, 12]] },
+  camioneta:  { n: "Camioneta", mi: "mi camioneta", usos: [["Pick-up", 3, 12], ["SUV", 4, 12]] },
+  auto:       { n: "Auto", mi: "mi auto", usos: [["Particular", 4, 12]] },
+  taxi:       { n: "Taxi", mi: "mi taxi", usos: [["Taxi", 3, 6]] }
+};
+const MES_PLACA = [[0,1],[2],[3],[4],[5],[6,7],[8],[9],[10],[11]];
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+const MTC = "https://rec.mtc.gob.pe/Citv/ArConsultaCitv";
+
+const N = NEGOCIO, $ = s => document.querySelector(s);
+const wa = m => `https://wa.me/${N.whatsapp}?text=${encodeURIComponent(m)}`;
+const ext = 'target="_blank" rel="noopener"';
 const h12 = t => { let [h, m] = t.split(":").map(Number); const s = h < 12 ? "a. m." : "p. m."; h = h % 12 || 12; return `${h}:${String(m).padStart(2,"0")} ${s}`; };
-const ln = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const ICON = {
-  wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.84 9.84 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.21 8.21 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.23 8.24c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>',
-  doc: ln('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>'),
-  star: ln('<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'),
-  pin: ln('<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'),
-  receipt: ln('<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),
-  cert: ln('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 8h10M7 11h6"/><path d="m14 16 1 5 2-1.5 2 1.5 1-5"/>'),
-  med: ln('<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 10.5v6M9 13.5h6"/>'),
-  truck: ln('<path d="M2 6h12v10H2zM14 9h4l4 4v3h-8z"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>'),
-  cal: ln('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
-  chat: ln('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'),
-  clock: ln('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
-  route: ln('<path d="M3 11 21 3l-8 18-2-8z"/>'),
-  arrow: ln('<path d="M5 12h14M13 6l6 6-6 6"/>')
+const lima = () => {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Lima", year: "numeric", month: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  return { a: +p.year, m: p.month - 1, dia: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday), min: (+p.hour % 24) * 60 + +p.minute };
 };
+const WA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91A9.84 9.84 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.21 8.21 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.2 8.2 0 0 1 8.23 8.24c0 4.54-3.7 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48a.92.92 0 0 0-.66.31c-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"/></svg>';
+const FLECHA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg>';
 
-/* ---------------------- armado de la página ---------------------- */
-const N = NEGOCIO;
-const MENU = [["#vehiculos","Vehículos"],["#empresa","Empresa"],["#por-que","Por qué"],["#servicios","Servicios"],["#trabaja","Trabaja con nosotros"],["#ubicacion","Ubicación"]];
-// Día y hora en Arequipa (hora de Lima), sin importar la zona horaria del visitante
-const ahoraLima = () => {
-  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "America/Lima", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
-    .formatToParts(new Date()).map(x => [x.type, x.value]));
-  return { dia: ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(p.weekday), min: (+p.hour % 24) * 60 + +p.minute };
-};
-const hoy = ahoraLima().dia;
-const horarioHoy = N.horario.find(x => x.d.includes(hoy));
-const head = (label, titulo, apoyo) => `<div class="head"><span class="label dot">${label}</span><h2>${titulo}</h2>${apoyo ? `<p>${apoyo}</p>` : ""}</div>`;
+/* ---------- consulta: ¿cuándo te toca? ---------- */
+let escena = null, tipo = "camion"; const est = { placa: "", anio: "", uso: 0 };
+const panel = $("#panel"), hoy = lima();
+$("#nota").innerHTML = `Fecha referencial según el reglamento del MTC. Si ya tienes certificado, <a href="${MTC}" ${ext}>mira su vencimiento en la web del MTC</a>.`;
+$("#tipos").innerHTML = Object.entries(VEHICULOS).map(([k, v]) => `<button type="button" data-k="${k}" aria-pressed="${k === tipo}">${v.n}</button>`).join("");
+$("#tipos").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.dataset.k === tipo) return;
+  tipo = b.dataset.k; est.uso = 0; $("#tipos").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  b.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); escena && (escena.centrar(), escena.ver(tipo)); formulario();
+});
+const opAnios = sel => { let o = '<option value="">Elige</option>'; for (let a = hoy.a; a >= 1970; a--) o += `<option${+sel === a ? " selected" : ""}>${a}</option>`; return o; };
+const pinta = html => { panel.innerHTML = `<div class="entra">${html}</div>`; encuadrar(); };
+const digito = p => { const m = p.match(/\d(?=\D*$)/); return m ? +m[0] : null; };
 
-// Cabecera y menú
-$("#brand").innerHTML = `<img src="${N.logo}" alt="Logo ${N.nombreCorto}" width="40" height="40"><span><b>${N.nombreCorto}</b><small>CITV · ${N.sede}</small></span>`;
-$("#navDesk").innerHTML = MENU.filter(([h]) => h !== "#trabaja").map(([h,t]) => `<a href="${h}">${t}</a>`).join("");
-$("#hdrWa").href = wa(N.portada.mensaje);
-$("#hdrWa").innerHTML = `${ICON.wa}Cotizar`;
-$("#menu").innerHTML = `<ul>${[...MENU, ["#cotizar","Cotizar"]].map(([h,t]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul>
-  <a class="btn btn-y btn-block" target="_blank" rel="noopener" href="${wa(N.portada.mensaje)}">${ICON.wa}Escribir por WhatsApp</a>
-  <p class="menu-meta">${N.direccion}, ${N.distrito}, ${N.ciudad}</p>`;
-
-// Portada
-$("#heroIn").innerHTML = `
-  <div class="hero-txt">
-    <span class="label dot">${N.portada.eyebrow}</span>
-    <h1>${N.portada.titulo}</h1>
-    <p>${N.portada.apoyo}</p>
-    <a class="btn btn-y" target="_blank" rel="noopener" href="${wa(N.portada.mensaje)}">${ICON.wa}${N.portada.boton}</a>
-    <div class="hero-meta">
-      ${horarioHoy ? `<span>${ICON.clock}Hoy ${h12(horarioHoy.abre)} – ${h12(horarioHoy.cierra)}</span>` : ""}
-      <span>${ICON.pin}Km 9, ${N.distrito}</span>
-    </div>
-  </div>
-  <div class="hero-pic">
-    <img src="${N.portada.foto}" alt="Camión de carga en carretera" width="1400" height="797" fetchpriority="high">
-    <span class="badge"><img src="${N.logo}" alt="Logo de ${N.nombre}" width="96" height="96"></span>
-  </div>`;
-
-// Vehículos
-$("#vehIn").innerHTML = `${head("Vehículos que atendemos", "Livianos y pesados", "Elige tu tipo de vehículo y cotiza por WhatsApp. Pregunta precio y requisitos antes de venir.")}
-  <div class="v-track" id="track" aria-label="Vehículos que atendemos">${N.categorias.map(c => `
-    <article class="vcard" id="v-${c.id}">
-      <img src="${c.foto}" alt="${c.titulo}" style="object-position:${c.posicion}" loading="lazy" width="480" height="270">
-      <div class="vcard-b"><h3>${c.titulo}</h3><p>${c.texto}</p>
-        <a class="btn btn-o btn-sm" target="_blank" rel="noopener" href="${wa(`Hola, vi su página y quiero cotizar la revisión técnica de ${c.objeto}.`)}">${ICON.wa}Cotizar</a></div>
-    </article>`).join("")}
-  </div>
-  <div class="dots" id="dots">${N.categorias.map((c,i) => `<button aria-label="Ver ${c.titulo}" data-i="${i}"${i===0?' class="on"':""}></button>`).join("")}</div>`;
-
-// Empresa
-$("#trustIn").innerHTML = `${head("Confianza", N.confianza.titulo, N.confianza.apoyo)}
-  <div class="facts">${N.confianza.tarjetas.map(t => `<div class="fact"><span class="ic">${ICON[t.icono]}</span><div><h3>${t.titulo}</h3><p>${t.texto}</p></div></div>`).join("")}</div>
-  <p class="src">${N.confianza.fuente.texto} · <a href="${N.confianza.fuente.url}" target="_blank" rel="noopener">verificar</a></p>`;
-
-// Por qué
-$("#whyIn").innerHTML = `${head("Por qué elegirnos", "Simple y cerca")}
-  <div class="why">${N.razones.map(r => `<div class="why-c"><span class="ic">${ICON[r.icono]}</span><h3>${r.titulo}</h3><p>${r.texto}</p></div>`).join("")}</div>`;
-
-// Servicios extra
-$("#extraIn").innerHTML = `${head("Servicios extra", N.servicios.titulo, N.servicios.apoyo)}
-  <div class="svc">${N.servicios.items.map(s => `<div class="svc-i"><span class="ic">${ICON[s.icono]}</span><div>
-    <h3>${s.titulo}</h3><p>${s.texto}</p>
-    <ul class="tags">${s.etiquetas.map(e => `<li>${e}</li>`).join("")}</ul>
-    <p class="by">${s.por}</p>
-    <a class="link" target="_blank" rel="noopener" href="${wa(s.mensaje)}">Preguntar por WhatsApp ${ICON.arrow}</a></div></div>`).join("")}</div>`;
-
-// Trabaja con nosotros
-$("#joinIn").innerHTML = `<div class="join">
-    <img src="${N.trabaja.foto}" alt="Camión plataforma" loading="lazy" width="1000" height="714" style="object-position:55% 60%">
-    <div class="join-b"><span class="label dot">${N.trabaja.eyebrow}</span><h2>${N.trabaja.titulo}</h2><p>${N.trabaja.texto}</p>
-      <a class="btn btn-y" target="_blank" rel="noopener" href="${wa(N.trabaja.mensaje)}">${ICON.wa}${N.trabaja.boton}</a></div>
-  </div>`;
-
-// Ubicación: mapa grande con pin rojo, estado "abierto ahora" y botones de ruta
-const mapsDir = `https://www.google.com/maps/dir/?api=1&destination=${N.lat},${N.lng}`;
-const waze = `https://waze.com/ul?ll=${N.lat},${N.lng}&navigate=yes`;
-$("#locIn").innerHTML = `${head("Ubicación", "Cómo llegar", `${N.referencia}, en ${N.distrito}.`)}
-  <div class="loc">
-    <div class="mapbox" id="mapbox">
-      <div class="lmap" id="lmap" role="region" aria-label="Mapa de ubicación de ${N.nombre}"></div>
-      <div class="map-tools">
-        <button class="chip" id="btnDist" type="button" aria-live="polite">${ICON.pin}<span>¿A qué distancia estoy?</span></button>
-      </div>
-    </div>
-    <div class="loc-card">
-      <span class="status" id="status"><i></i><span>Horario</span></span>
-      <div class="addr"><b>${N.direccion}</b><small>${N.distrito}, ${N.ciudad} · ${N.referencia}</small></div>
-      <div class="nav-btns">
-        <a class="btn btn-d" target="_blank" rel="noopener" href="${mapsDir}">${ICON.route}Cómo llegar</a>
-        <a class="btn btn-o" target="_blank" rel="noopener" href="${waze}">Waze</a>
-        <a class="btn btn-o" target="_blank" rel="noopener" href="${wa("Hola, vi su página y quiero cotizar una revisión técnica. ¿Me confirman el horario de hoy?")}">${ICON.wa}Escribir</a>
-      </div>
-      <div><h4>Horario</h4><table class="hours">${N.horario.map(x => `<tr class="${x.d.includes(hoy)?"today":""}"><td>${x.dias}</td><td>${h12(x.abre)} – ${h12(x.cierra)}</td></tr>`).join("")}</table></div>
-      <div><h4>Teléfonos</h4><p class="phones">${N.telefonos.map(t => `<a href="tel:${t.num}">${t.visible}</a>`).join("")}</p></div>
-    </div>
-  </div>`;
-
-// Estado "Abierto ahora / Cerrado" con la hora de Arequipa
-const minutos = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
-const pintarEstado = () => {
-  const { dia, min } = ahoraLima(), el = $("#status"), DN = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
-  const de = d => N.horario.find(x => x.d.includes(d));
-  const h = de(dia); let txt, abierto = false;
-  if (h && min >= minutos(h.abre) && min < minutos(h.cierra)) { abierto = true; txt = `Abierto ahora · cierra ${h12(h.cierra)}`; }
-  else if (h && min < minutos(h.abre)) txt = `Cerrado · abre hoy ${h12(h.abre)}`;
-  else { for (let k = 1; k <= 7; k++) { const d = (dia + k) % 7, x = de(d); if (x) { txt = `Cerrado · abre ${k === 1 ? "mañana" : "el " + DN[d]} ${h12(x.abre)}`; break; } } }
-  el.classList.toggle("closed", !abierto); el.lastElementChild.textContent = txt;
-};
-pintarEstado(); setInterval(pintarEstado, 60000);
-
-// Mapa (Leaflet + mapa claro de CARTO/OpenStreetMap). Se carga al acercarse a la sección.
-(() => {
-  const box = $("#mapbox"), el = $("#lmap"), LOCAL = [N.lat, N.lng];
-  const fallback = () => { el.innerHTML = `<iframe title="Mapa de ${N.nombre}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${N.lat},${N.lng}&z=16&output=embed"></iframe>`; $(".map-tools").hidden = true; };
-  const cargar = () => new Promise((ok, mal) => {
-    if (window.L) return ok();
-    const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
-    css.integrity = "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="; css.crossOrigin = "";
-    const js = document.createElement("script"); js.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
-    js.integrity = "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="; js.crossOrigin = ""; js.onload = ok; js.onerror = mal;
-    document.head.append(css, js); setTimeout(() => mal("tiempo"), 10000);
+function formulario() {
+  const u = VEHICULOS[tipo].usos, varios = u.length > 1;
+  panel.innerHTML = `<form id="f" novalidate><div class="fila${varios ? "" : " sin"}">
+    <label class="placa"><span>PERÚ</span><input id="placa" aria-label="Placa" placeholder="ABC-123" maxlength="7" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${est.placa}"></label>
+    <label class="campo${varios ? "" : " solo"}"><span>Año de fabricación</span><select id="anio">${opAnios(est.anio)}</select></label>
+    ${varios ? `<label class="campo"><span>Uso</span><select id="uso">${u.map((x, i) => `<option value="${i}"${i === est.uso ? " selected" : ""}>${x[0]}</option>`).join("")}</select></label>` : ""}
+    <button class="btn btn-t" type="submit">Ver mi fecha</button></div><p class="error" id="err" role="alert" hidden></p></form>`;
+  const pl = $("#placa");
+  pl.addEventListener("input", () => { let v = pl.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6); est.placa = pl.value = v.length > 3 ? v.slice(0, 3) + "-" + v.slice(3) : v; $("#err").hidden = true; });
+  $("#anio").addEventListener("change", e => { est.anio = e.target.value; $("#err").hidden = true; }); if (varios) $("#uso").addEventListener("change", e => est.uso = +e.target.value);
+  $("#f").addEventListener("submit", async e => {
+    e.preventDefault(); const err = t => { $("#err").textContent = t; $("#err").hidden = false; encuadrar(); };
+    if (est.placa.length < 7 || digito(est.placa) === null) { err("Escribe tu placa completa, por ejemplo ABC-123."); return pl.focus(); }
+    if (!est.anio) { err("Elige el año de fabricación. Está en tu tarjeta de propiedad."); return $("#anio").focus(); }
+    document.activeElement.blur(); const b = e.target.querySelector(".btn"); b.disabled = true; b.textContent = "Revisando…";
+    if (escena) await Promise.race([escena.escanear(), new Promise(r => setTimeout(r, 1800))]); resolver();
   });
-  let map, ancho = () => innerWidth >= 760;
-  const centrar = () => { map.setView(LOCAL, 15, { animate: false }); if (ancho()) map.panBy([-210, 0], { animate: false }); };
+  encuadrar();
+}
+// Primera revisión: devuelve el año y los meses que le tocan
+const primera = (fab, desde, dig) => ({ a: fab + desde, m: MES_PLACA[dig] });
+const cada = c => c === 12 ? "cada año" : `cada ${c} meses`;
+
+function resolver() {
+  const [, desde, c, tope] = VEHICULOS[tipo].usos[est.uso], p = primera(+est.anio, desde, digito(est.placa));
+  if (tope && hoy.a - est.anio > tope) return resultado({ dice: `Con más de ${tope} años, la frecuencia de un bus de pasajeros cambia.`, fecha: "Lo vemos contigo", msg: "¿Cada cuánto me toca la revisión?" });
+  if (p.a < hoy.a) return ultima(c);
+  const ult = p.m[p.m.length - 1], mes = p.m.map(x => MESES[x]).join(" o "), paso = p.a === hoy.a && ult < hoy.m, ahora = p.a === hoy.a && p.m.includes(hoy.m);
+  resultado({ dice: paso ? "Tu primera revisión te tocaba en" : ahora ? "Te toca este mes. Es tu primera revisión:" : "Tu primera revisión es en", fecha: `${mes} ${p.a}`, mal: paso, luego: paso ? "Si ya la pasaste, dinos cuándo y calculamos la siguiente." : `Después te toca ${cada(c)}.`, a: p.a, m: p.m[0], c, ya: paso || ahora,
+    msg: paso ? `Me tocaba en ${mes} de ${p.a}.` : `Me toca en ${mes} de ${p.a}.` });
+}
+function ultima(c) {
+  let o = ""; for (let a = hoy.a; a >= hoy.a - 4; a--) o += `<option>${a}</option>`;
+  pinta(`<form id="g"><p style="padding:4px 4px 12px"><b>${est.placa} ya pasa revisión ${cada(c)}.</b> ¿Cuándo fue la última?</p><div class="fila ult">
+    <label class="campo"><span>Mes</span><select id="um" required><option value="">Elige</option>${MESES.map((m, i) => `<option value="${i}">${m[0].toUpperCase() + m.slice(1)}</option>`).join("")}</select></label>
+    <label class="campo"><span>Año</span><select id="ua" required><option value="">Elige</option>${o}</select></label><button class="btn btn-t">Ver la siguiente</button></div>
+    <p class="nota" style="padding:0 4px">¿No te acuerdas? <a href="${MTC}" ${ext}>Búscala con tu placa en el MTC</a>. <a href="#" id="nunca">Nunca la pasé</a> · <a href="#" id="volver">Cambiar datos</a></p><p class="error" id="err2" role="alert" hidden>Esa fecha todavía no llega. Pon el mes de tu última revisión.</p></form>`);
+  $("#nunca").onclick = e => { e.preventDefault(); resultado({ dice: "Tu primera revisión", fecha: "Ya te tocaba", mal: true, luego: "Escríbenos y te decimos qué traer.", msg: "Todavía no he pasado ninguna revisión." }); };
+  $("#volver").onclick = e => { e.preventDefault(); formulario(); };
+  $("#g").onsubmit = e => {
+    e.preventDefault(); const t = +$("#ua").value * 12 + +$("#um").value, ah = hoy.a * 12 + hoy.m;
+    if (t > ah) { $("#err2").hidden = false; return encuadrar(); }
+    const s = t + c, a = Math.floor(s / 12), m = s % 12, v = s < ah, mes = `${MESES[m]} ${a}`;
+    resultado({ dice: v ? "Tu certificado venció en" : s === ah ? "Vence este mes:" : "Tu siguiente revisión es en", fecha: mes, mal: v, luego: v ? "No esperes a que te paren: ven esta semana." : "El día exacto está en tu certificado.", a, m, msg: v ? `Se me venció en ${MESES[m]} de ${a}.` : `Me toca en ${MESES[m]} de ${a}.` });
+  };
+}
+function resultado(r) {
+  const cal = r.a && !r.mal, v = VEHICULOS[tipo];
+  pinta(`<div class="resp"><div><p class="dice">${r.dice}<strong class="fecha ancha${r.mal ? " mal" : ""}">${r.fecha[0].toUpperCase() + r.fecha.slice(1)}</strong>${r.luego || ""}</p></div>
+    <div class="acc"><a class="btn btn-s" ${ext} href="${wa(`Hola, vi su página y quiero cotizar la revisión técnica de ${v.mi}. Placa ${est.placa}, año ${est.anio}. ${r.msg}`)}">${WA}Cotizar por WhatsApp</a>
+    ${cal ? '<button class="btn btn-c" id="ics">Guardar en mi calendario</button>' : ""}${r.ya ? '<button class="btn btn-c" id="ya">Ya la pasé</button>' : ""}<button class="btn btn-c" id="otra">Otra placa</button></div></div>`);
+  $("#otra").onclick = () => { est.placa = ""; est.anio = ""; formulario(); $("#placa").focus({ preventScroll: true }); };
+  if (r.ya) $("#ya").onclick = () => ultima(r.c);
+  if (cal) $("#ics").onclick = () => {
+    const f = (a, m, d) => `${a}${String(m + 1).padStart(2, "0")}${String(d).padStart(2, "0")}`;
+    const t = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Leones del Sur//ES", "BEGIN:VEVENT", `UID:${est.placa}-${r.a}${r.m}@leonesdelsur`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, "")}`, `DTSTART;VALUE=DATE:${f(r.a, r.m, 1)}`, `DTEND;VALUE=DATE:${f(r.a, r.m, 2)}`, `SUMMARY:Revisión técnica ${est.placa}`, `LOCATION:${N.nombre}\\, Vía de Evitamiento Km 9\\, ${N.distrito}`, `DESCRIPTION:WhatsApp ${N.whatsappVisible}`, "BEGIN:VALARM", "TRIGGER:-P7D", "ACTION:DISPLAY", "DESCRIPTION:Revisión técnica", "END:VALARM", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t], { type: "text/calendar" })); a.download = `revision-${est.placa}.ics`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  };
+}
+
+/* ---------- resto de la página ---------- */
+$("#revisamos").innerHTML = N.revisamos.map(([t, d]) => `<section class="paso"><div class="wrap"><h2 class="ancha">${t}</h2><p>${d}</p></div></section>`).join("");
+const ir = `https://www.google.com/maps/dir/?api=1&destination=${N.lat},${N.lng}`;
+$("#ubicacion").innerHTML = `<div class="wrap loc-t"><h2 class="ancha">Estamos en el Km 9</h2><p>${N.referencia}, ${N.distrito}.</p></div>
+  <div class="loc"><div class="mapbox" id="mapbox"><div class="lmap" id="lmap" role="region" aria-label="Mapa de ${N.nombre}"></div><div class="map-tools"><button class="chip" id="dist" type="button" aria-live="polite">¿A qué distancia estoy?</button></div></div>
+  <div class="tarjeta"><p class="estado" id="estado"><i></i><span></span></p><p class="dir"><b>${N.direccion}</b><span>${N.distrito}, ${N.ciudad}</span></p>
+    <div class="rutas"><a class="btn btn-s" ${ext} href="${ir}">Google Maps</a><a class="btn btn-c" ${ext} href="https://waze.com/ul?ll=${N.lat},${N.lng}&navigate=yes">Waze</a></div>
+    <table class="horas">${N.horario.map(x => `<tr class="${x.d.includes(hoy.dia) ? "hoy" : ""}"><td>${x.dias}</td><td>${h12(x.abre)} – ${h12(x.cierra)}</td></tr>`).join("")}</table>
+    <p class="tels">${N.telefonos.map(t => `<a href="tel:${t.num}">${t.visible}</a>`).join("")}</p></div></div>`;
+$("#servIn").innerHTML = `<h2 class="ancha">También te ayudamos con</h2><div class="serv">${N.servicios.map(s => `<a ${ext} href="${wa(s.m)}"><b>${s.t}</b><span>${s.d}</span>${FLECHA}</a>`).join("")}</div>
+  <dl class="formal"><div><dt>RUC</dt><dd>${N.ruc}</dd></div><div><dt>Estado en SUNAT</dt><dd>Activo y habido, buen contribuyente</dd></div><div><dt>Comprobantes</dt><dd>Factura o boleta electrónica</dd></div><div><dt>Compruébalo</dt><dd><a ${ext} href="${N.sunat}">Consulta RUC de SUNAT</a></dd></div></dl>`;
+$("#platIn").innerHTML = `<div><h2 class="ancha">${N.trabaja.t}</h2><p>${N.trabaja.d}</p><a class="btn btn-t" ${ext} href="${wa(N.trabaja.m)}">${WA}Escríbenos</a></div><img src="fotos/plataforma.webp" alt="Camión plataforma" width="1400" height="800" loading="lazy">`;
+$("#ftrIn").innerHTML = `<p>Escríbenos por WhatsApp</p><a class="num ancha" ${ext} href="${wa(N.mensaje)}">${N.whatsappVisible}</a>
+  <div class="datos"><img src="${N.logo}" alt="Logo de ${N.nombre}" width="84" height="84" loading="lazy"><p><b>${N.nombre}</b><br>${N.razonSocial}<br>RUC ${N.ruc}</p><p>${N.direccion}<br>${N.distrito}, ${N.ciudad}</p><p><a href="mailto:${N.correo}">${N.correo}</a><br><a ${ext} href="${N.facebook}">Facebook</a></p></div>`;
+$("#fab").href = wa(N.mensaje); $("#fab").innerHTML = WA;
+
+// Abierto / cerrado, con la hora de Arequipa
+const aMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+const estado = () => {
+  const { dia, min } = lima(), D = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"], de = d => N.horario.find(x => x.d.includes(d)), h = de(dia); let t, ab = false;
+  if (h && min >= aMin(h.abre) && min < aMin(h.cierra)) { ab = true; t = `Abierto ahora, cierra a las ${h12(h.cierra)}`; }
+  else if (h && min < aMin(h.abre)) t = `Cerrado, abre hoy a las ${h12(h.abre)}`;
+  else for (let k = 1; k <= 7; k++) { const x = de((dia + k) % 7); if (x) { t = `Cerrado, abre ${k === 1 ? "mañana" : "el " + D[(dia + k) % 7]} a las ${h12(x.abre)}`; break; } }
+  $("#estado").classList.toggle("cerrado", !ab); $("#estado").lastElementChild.textContent = t;
+};
+estado(); setInterval(estado, 60000);
+
+/* ---------- mapa ---------- */
+(() => {
+  const el = $("#lmap"), L0 = [N.lat, N.lng], ancho = () => innerWidth >= 900, btn = $("#dist"); let map, yo, linea;
+  const google = () => { if (map) return; el.innerHTML = `<iframe title="Mapa de ${N.nombre}" src="https://www.google.com/maps?q=${N.lat},${N.lng}&z=16&output=embed"></iframe>`; btn.hidden = true; };
+  const cargar = () => new Promise((ok, no) => {
+    const c = Object.assign(document.createElement("link"), { rel: "stylesheet", href: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css", integrity: "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=", crossOrigin: "" });
+    const j = Object.assign(document.createElement("script"), { src: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js", integrity: "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=", crossOrigin: "", onload: ok, onerror: no });
+    document.head.append(c, j); setTimeout(no, 10000);
+  });
   const iniciar = () => {
-    const tactil = matchMedia("(pointer: coarse)").matches;
-    map = L.map(el, { zoomControl: false, scrollWheelZoom: false, dragging: !tactil, tap: false, attributionControl: true });
-    L.control.zoom({ position: "topleft" }).addTo(map);
-    map.attributionControl.setPosition("bottomleft").setPrefix(false);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      maxZoom: 19,
-      attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
-    }).addTo(map);
-    const icono = L.divIcon({ className: "", iconSize: [48, 60], iconAnchor: [24, 60], tooltipAnchor: [0, -62],
-      html: `<div class="pin"><span class="pulse"></span><span class="pulse b"></span><div class="pin-in">
-        <svg viewBox="0 0 48 60" aria-hidden="true"><path d="M24 0C10.7 0 0 10.7 0 24c0 17 24 36 24 36s24-19 24-36C48 10.7 37.3 0 24 0z" fill="#e53935"/></svg>
-        <img src="${N.logo}" alt=""></div></div>` });
-    L.marker(LOCAL, { icon: icono, title: N.nombre, keyboard: true }).addTo(map)
-      .bindTooltip(`${N.nombreCorto}<small>Km 9 · Vía de Evitamiento</small>`, { permanent: true, direction: "top", className: "pin-tip", opacity: 1 })
-      .on("click", () => window.open(mapsDir, "_blank", "noopener"));
-    centrar();
-   addEventListener("resize", () => map.invalidateSize());
+    const tactil = matchMedia("(pointer:coarse)").matches;
+    map = L.map(el, { zoomControl: false, scrollWheelZoom: false, dragging: !tactil }); map.attributionControl.setPrefix(false).setPosition(ancho() ? "bottomright" : "topleft");
+    L.control.zoom({ position: ancho() ? "bottomright" : "topleft" }).addTo(map);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+    const m = L.marker(L0, { title: "Abrir la ruta en Google Maps", icon: L.divIcon({ className: "", iconSize: [64, 80], iconAnchor: [32, 80], html: `<div class="pin"><span class="pulso"></span><div class="pin-in"><svg viewBox="0 0 48 60"><path d="M24 0C10.7 0 0 10.7 0 24c0 17 24 36 24 36s24-19 24-36C48 10.7 37.3 0 24 0z" fill="#e53935"/></svg><b style="background-image:url(${N.logo})"></b></div></div>` }) }).addTo(map).on("click", () => window.open(ir, "_blank", "noopener"));
+    map.setView(L0, 15, { animate: false }); map.panBy(ancho() ? [-200, 0] : [0, -10], { animate: false });
+    new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); m.getElement().firstElementChild.classList.add("cae"); } }, { threshold: .4 }).observe(el);
   };
-  new IntersectionObserver(([e], io) => { if (!e.isIntersecting) return; io.disconnect(); cargar().then(iniciar).catch(fallback); }, { rootMargin: "800px" }).observe(box);
-
-  // ¿A qué distancia estoy? (línea recta, con permiso del visitante)
-  const btn = $("#btnDist"), decir = (t, on) => { btn.lastElementChild.textContent = t; btn.classList.toggle("on", !!on); };
-  let yo, linea;
-  btn.addEventListener("click", () => {
-    if (!navigator.geolocation) return decir("No se puede ubicarte aquí");
-    decir("Buscando tu ubicación…");
+  new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); cargar().then(iniciar).catch(google); } }, { rootMargin: "900px" }).observe($("#mapbox"));
+  btn.onclick = () => {
+    if (!navigator.geolocation) return btn.textContent = "Tu navegador no da tu ubicación"; btn.textContent = "Buscándote…";
     navigator.geolocation.getCurrentPosition(p => {
-      const a = [p.coords.latitude, p.coords.longitude], R = 6371, rad = x => x * Math.PI / 180;
-      const dLa = rad(N.lat - a[0]), dLo = rad(N.lng - a[1]);
-      const km = 2 * R * Math.asin(Math.sqrt(Math.sin(dLa / 2) ** 2 + Math.cos(rad(a[0])) * Math.cos(rad(N.lat)) * Math.sin(dLo / 2) ** 2));
-      decir(`Estás a ${km.toLocaleString("es-PE", { maximumFractionDigits: km < 10 ? 1 : 0 })} km del local`, true); btn.title = "Distancia en línea recta";
-      if (!map) return;
-      yo && yo.remove(); linea && linea.remove();
-      yo = L.marker(a, { icon: L.divIcon({ className: "", html: '<div class="me"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), title: "Tú" }).addTo(map);
-      linea = L.polyline([a, [N.lat, N.lng]], { color: "#e53935", weight: 3, dashArray: "6 8", opacity: .9 }).addTo(map);
-      map.fitBounds(linea.getBounds(), { paddingTopLeft: ancho() ? [460, 110] : [140, 150], paddingBottomRight: ancho() ? [60, 60] : [60, 70], maxZoom: 15 });
-    }, () => decir("Activa tu ubicación e inténtalo"), { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
-  });
-})();
-
-// Cierre
-$("#closeIn").innerHTML = `<div class="close">
-  <div><span class="label">Último paso</span><h2>${N.cierre.titulo}</h2><p>${N.cierre.apoyo}</p></div>
-  <div><form class="form" id="form" novalidate>
-    <div class="field"><label for="tipo">Tipo de vehículo</label><select id="tipo" required>${N.cierre.tipos.map(t => `<option>${t}</option>`).join("")}</select></div>
-    <div class="field"><label for="extra">${N.cierre.extraLabel}</label><input id="extra" maxlength="80" placeholder="${N.cierre.extraPlaceholder}" autocomplete="off"></div>
-    <button class="btn btn-d" type="submit">${ICON.wa}${N.cierre.boton}</button>
-  </form>
-  <p class="form-note">Se abre WhatsApp con tu mensaje listo. No guardamos tus datos.</p></div></div>`;
-
-// Pie
-$("#ftrIn").innerHTML = `
-  <div class="ftr-top"><img src="${N.logo}" alt="" width="52" height="52" loading="lazy"><div><b>${N.nombre}</b>${N.rubro} · ${N.sede}</div></div>
-  <div class="ftr-grid">
-    <div><h4>Empresa</h4><p>${N.razonSocial}<br>RUC ${N.ruc}</p><p style="margin-top:8px">${N.direccion}<br>${N.distrito}, ${N.ciudad}</p></div>
-    <div><h4>Contacto</h4><p>WhatsApp: <a href="${wa(N.portada.mensaje)}" target="_blank" rel="noopener">${N.whatsappVisible}</a><br>
-      ${N.telefonos.map(t => `<a href="tel:${t.num}">${t.visible}</a>`).join("<br>")}<br>
-      <a href="mailto:${N.correo}">${N.correo}</a></p></div>
-    <div><h4>Síguenos</h4><p><a href="${N.facebook}" target="_blank" rel="noopener">Facebook</a></p></div>
-  </div>
-  <p class="ftr-bottom">© ${new Date().getFullYear()} ${N.razonSocial}. Fotos referenciales.</p>`;
-
-/* ---------------------- datos estructurados (JSON-LD) ---------------------- */
-const DIAS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-const ld = {
-  "@context": "https://schema.org",
-  "@type": "AutomotiveBusiness",
-  "name": N.nombre,
-  "alternateName": `${N.nombreCorto} - ${N.sede}`,
-  "legalName": N.razonSocial,
-  "taxID": N.ruc,
-  "description": `${N.rubro} en ${N.distrito}, ${N.ciudad}. Revisión técnica de camiones, buses, camionetas, autos y taxis.`,
-  "url": N.url || location.href.split("#")[0],
-  "logo": new URL(N.logo, location.href).href,
-  "image": new URL(N.portada.foto, location.href).href,
-  "telephone": N.telefonos[0].num,
-  "email": N.correo,
-  "address": { "@type": "PostalAddress", "streetAddress": N.direccion, "addressLocality": N.distrito,
-               "addressRegion": N.region, "postalCode": N.codigoPostal, "addressCountry": "PE" },
-  "geo": { "@type": "GeoCoordinates", "latitude": N.lat, "longitude": N.lng },
-  "hasMap": `https://www.google.com/maps?q=${N.lat},${N.lng}`,
-  "openingHoursSpecification": N.horario.map(x => ({ "@type": "OpeningHoursSpecification",
-    "dayOfWeek": x.d.map(d => DIAS[d]), "opens": x.abre, "closes": x.cierra })),
-  "contactPoint": { "@type": "ContactPoint", "telephone": "+" + N.whatsapp, "contactType": "customer service", "availableLanguage": "es" },
-  "areaServed": { "@type": "City", "name": N.ciudad },
-  "sameAs": [N.facebook]
-};
-const sc = document.createElement("script"); sc.type = "application/ld+json"; sc.textContent = JSON.stringify(ld); document.head.appendChild(sc);
-
-/* ---------------------- comportamiento ---------------------- */
-const hdr = $("#hdr"), burger = $("#burger"), menu = $("#menu");
-const onScroll = () => hdr.classList.toggle("solid", scrollY > 8);
-addEventListener("scroll", onScroll, { passive: true }); onScroll();
-const setMenu = open => { hdr.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); burger.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú"); document.body.style.overflow = open ? "hidden" : ""; };
-burger.addEventListener("click", () => setMenu(!hdr.classList.contains("open")));
-menu.addEventListener("click", e => {
-  const a = e.target.closest("a"); if (!a) return;
-  setMenu(false);
-  const id = a.getAttribute("href");
-  if (id && id.startsWith("#")) {           // salto manual: el body estaba bloqueado por el menú
-    e.preventDefault();
-    const el = document.querySelector(id);
-    if (el) { history.replaceState(null, "", id); el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }
-  }
-});
-addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
-addEventListener("resize", () => { if (innerWidth >= 1024) setMenu(false); });
-
-// Tarjetas de vehículos: deslizar con el dedo, puntos y avance automático suave (solo si hay desplazamiento)
-(() => {
-  const track = $("#track"), cards = [...track.children], dots = [...$("#dots").children];
-  const DUR = 4500; let i = 0, timer = null, visible = false, holdUntil = 0;
-  const scrolls = () => track.scrollWidth > track.clientWidth + 4;
-  const padL = () => parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
-  const mark = n => { i = n; dots.forEach((d, k) => d.classList.toggle("on", k === n)); };
-  const goTo = n => { n = (n + cards.length) % cards.length; track.scrollTo({ left: cards[n].offsetLeft - padL(), behavior: "smooth" }); mark(n); };
-  const tick = () => { if (visible && scrolls() && !document.hidden && Date.now() > holdUntil) goTo(i + 1 >= cards.length || track.scrollLeft + track.clientWidth >= track.scrollWidth - 4 ? 0 : i + 1); };
-  const start = () => { clearInterval(timer); timer = setInterval(tick, DUR); };
-  const hold = () => { holdUntil = Date.now() + 9000; };
-  let sTimer = 0;
-  track.addEventListener("scroll", () => { clearTimeout(sTimer); sTimer = setTimeout(() => {
-    const x = track.scrollLeft + padL(); let best = 0, bd = Infinity;
-    cards.forEach((c, k) => { const d = Math.abs(c.offsetLeft - x); if (d < bd) { bd = d; best = k; } });
-    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) best = cards.length - 1;
-    mark(best); }, 80); }, { passive: true });
-  ["pointerdown", "touchstart", "wheel"].forEach(ev => track.addEventListener(ev, hold, { passive: true }));
-  dots.forEach(d => d.addEventListener("click", () => { hold(); goTo(+d.dataset.i); }));
-  new IntersectionObserver(([en]) => { visible = en.isIntersecting; }, { threshold: .6 }).observe(track);
-  start();
-})();
-
-// Formulario de cierre → WhatsApp
-$("#form").addEventListener("submit", e => {
-  e.preventDefault();
-  const tipo = $("#tipo").value.toLowerCase(), extra = $("#extra").value.trim();
-  let msg = `Hola, vi su página y quiero cotizar la revisión técnica de mi ${tipo}.`;
-  if (extra) msg += ` Placa: ${extra}.`;
-  const url = wa(msg);
-  const w = window.open(url, "_blank", "noopener"); if (!w) location.href = url;
-});
-
-// Botón flotante: se oculta solo si tapa otro botón o enlace, o con el menú abierto
-(() => {
-  const fab = $("#fab");
-  fab.href = wa(N.portada.mensaje); fab.innerHTML = ICON.wa;
-  const targets = () => document.querySelectorAll("main .btn, main .link, .form select, .form input, .map-tools .chip, .leaflet-control-zoom, .phones a, .ftr a, .src a");
-  let raf = 0;
-  const check = () => {
-    raf = 0;
-    const f = fab.getBoundingClientRect(), pad = 8;
-    let hit = hdr.classList.contains("open");
-    if (!hit) for (const el of targets()) {
-      const r = el.getBoundingClientRect();
-      if (r.width && r.right > f.left - pad && r.left < f.right + pad && r.bottom > f.top - pad && r.top < f.bottom + pad) { hit = true; break; }
-    }
-    fab.classList.toggle("hide", hit);
+      const a = [p.coords.latitude, p.coords.longitude], r = x => x * Math.PI / 180, k = 12742 * Math.asin(Math.sqrt(Math.sin(r(N.lat - a[0]) / 2) ** 2 + Math.cos(r(a[0])) * Math.cos(r(N.lat)) * Math.sin(r(N.lng - a[1]) / 2) ** 2));
+      btn.textContent = `Estás a ${k.toLocaleString("es-PE", { maximumFractionDigits: k < 10 ? 1 : 0 })} km en línea recta`; btn.classList.add("on"); if (!map) return; yo && (yo.remove(), linea.remove());
+      yo = L.marker(a, { icon: L.divIcon({ className: "", html: '<div class="yo"></div>', iconSize: [20, 20] }) }).addTo(map); linea = L.polyline([a, L0], { color: "#e53935", weight: 4, dashArray: "2 10" }).addTo(map);
+      map.fitBounds(linea.getBounds(), { paddingTopLeft: ancho() ? [520, 130] : [70, 150], paddingBottomRight: [70, 80], maxZoom: 15 });
+    }, () => btn.textContent = "Activa tu ubicación e intenta otra vez", { enableHighAccuracy: true, timeout: 10000 });
   };
-  const q = () => { if (!raf) raf = requestAnimationFrame(check); };
-  addEventListener("scroll", q, { passive: true }); addEventListener("resize", q); burger.addEventListener("click", q);
-  $("#track").addEventListener("scroll", q, { passive: true });
-  setInterval(q, 700); check();
 })();
+
+/* ---------- escena 3D ---------- */
+const stage = $("#stage"), aire = $("#aire"), hdr = $("#hdr"), fab = $("#fab");
+function encuadrar() {
+  if (!escena) return; const a = aire.getBoundingClientRect(), y = $("#inicio").getBoundingClientRect().top, H = $("#lienzo").clientHeight, ancho = innerWidth >= 900;
+  const arr = a.top - y - (ancho ? 60 : 0), aba = Math.min(H, a.bottom - y + (ancho ? 30 : 6)); escena.encuadre(H / 2 - (arr + aba) / 2, (aba - arr) / H);
+}
+function alBajar() {
+  const b = stage.getBoundingClientRect(), H = $("#lienzo").clientHeight, hh = $("#inicio").offsetHeight, p = -b.top < hh ? -b.top / hh : 1 + (-b.top - hh) / H, n = escena ? escena.paso(Math.max(0, p)) : 0, dentro = b.bottom > 60;
+  stage.classList.toggle("noche", !!n && dentro); hdr.classList.toggle("noche", !!n && dentro); hdr.classList.toggle("blanca", !dentro); hdr.classList.toggle("franja", dentro && p > .12);
+  const f = $(".ftr").getBoundingClientRect().top < innerHeight - 60; fab.classList.toggle("claro", (!!n && dentro) || f);
+  const r = { l: innerWidth - 84, t: innerHeight - 84 }; let tapa = p < .6;
+  if (!tapa) for (const e of document.querySelectorAll(".tarjeta p,.tarjeta a,.tarjeta table,.serv svg,.formal dd,.plat .btn,.num,.datos a,.leaflet-control-zoom")) { const q = e.getBoundingClientRect(); if (q.right > r.l && q.bottom > r.t && q.top < innerHeight - 8) { tapa = true; break; } }
+  fab.classList.toggle("no", tapa);
+}
+addEventListener("scroll", alBajar, { passive: true }); addEventListener("resize", () => { encuadrar(); alBajar(); });
+formulario(); alBajar();
+(async () => {
+  try {
+    const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches, [m] = await Promise.all([import("./escena.js"), document.fonts.load("800 20px Archivo")]);
+    escena = await m.crearEscena($("#c3d"), { logo: N.logo, quieto }); encuadrar(); escena.ver(tipo); alBajar();
+    new IntersectionObserver(([e]) => escena.visible(e.isIntersecting)).observe(stage);
+    if (matchMedia("(hover:hover)").matches) addEventListener("pointermove", e => escena.mirar(e.clientX / innerWidth * 2 - 1, 0), { passive: true });
+    let x = null; aire.addEventListener("pointerdown", e => { x = e.clientX; aire.setPointerCapture(e.pointerId); }); aire.addEventListener("pointermove", e => { if (x !== null) { escena.girar((e.clientX - x) * .009); x = e.clientX; } });
+    ["pointerup", "pointercancel"].forEach(v => aire.addEventListener(v, () => x = null));
+  } catch (e) { console.warn("Sin 3D:", e); $("#lienzo").innerHTML = '<img src="fotos/camion.webp" alt="">'; }
+})();
+
+/* ---------- datos estructurados ---------- */
+const DI = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+document.head.append(Object.assign(document.createElement("script"), { type: "application/ld+json", textContent: JSON.stringify({
+  "@context": "https://schema.org", "@type": "AutomotiveBusiness", name: N.nombre, alternateName: `${N.nombreCorto} - ${N.sede}`, legalName: N.razonSocial, taxID: N.ruc,
+  description: `${N.rubro} en ${N.distrito}, ${N.ciudad}. Revisión técnica de camiones, buses, camionetas, autos y taxis.`, url: N.url, logo: N.url + N.logo, image: N.url + "fotos/compartir.jpg", telephone: N.telefonos[0].num, email: N.correo,
+  address: { "@type": "PostalAddress", streetAddress: N.direccion, addressLocality: N.distrito, addressRegion: N.region, postalCode: N.codigoPostal, addressCountry: "PE" }, geo: { "@type": "GeoCoordinates", latitude: N.lat, longitude: N.lng }, hasMap: `https://www.google.com/maps?q=${N.lat},${N.lng}`,
+  openingHoursSpecification: N.horario.map(x => ({ "@type": "OpeningHoursSpecification", dayOfWeek: x.d.map(d => DI[d]), opens: x.abre, closes: x.cierra })), contactPoint: { "@type": "ContactPoint", telephone: "+" + N.whatsapp, contactType: "customer service", availableLanguage: "es" }, areaServed: { "@type": "City", name: N.ciudad }, sameAs: [N.facebook] }) }));
 </script>
 </body>
 </html>

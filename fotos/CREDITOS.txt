@@ -1,12 +1,2 @@
-Fotos referenciales de Unsplash (licencia Unsplash, uso gratuito).
-Reemplazar por fotos reales del local cuando sea posible.
-
-portada.jpg     https://images.unsplash.com/photo-1720811559395-3ed8d1b16649
-camiones.jpg    https://images.unsplash.com/photo-1778103617525-76877c583fa5
-buses.jpg       https://images.unsplash.com/photo-1786545638116-1e78f52d1783 (recortada)
-camionetas.jpg  https://images.unsplash.com/photo-1758219944301-48c0bac14d21
-automoviles.jpg https://images.unsplash.com/photo-1617195920791-e42b4d1e559a
-taxis.jpg       https://images.unsplash.com/photo-1544011527-fcef363fb7ac
-plataforma.jpg  https://images.unsplash.com/photo-1601508836900-ee2aa7840a7b
-
 logo.webp / logo-192.png / favicon.png: logo del negocio (archivo entregado por el cliente).
+camion.webp / plataforma.webp / compartir.jpg: imágenes generadas con los modelos 3D propios de escena.js.
