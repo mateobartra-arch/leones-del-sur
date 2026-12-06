@@ -1,13 +1,12 @@
 Fotos referenciales de Unsplash (licencia Unsplash, uso gratuito).
 Reemplazar por fotos reales del local cuando sea posible.
 
-portada.jpg     https://images.unsplash.com/photo-1745956983820-6e960f7e8472
-camiones.jpg    https://images.unsplash.com/photo-1622645636770-11fbf0611463
-buses.jpg       https://images.unsplash.com/photo-1544620347-c4fd4a3d5957
-camionetas.jpg  https://images.unsplash.com/photo-1776043904248-679aa95b9364
-automoviles.jpg https://images.unsplash.com/photo-1773072318828-1bb64ad83758
-taxis.jpg       https://images.unsplash.com/photo-1624607391672-2b7d1bcafe7c
-mina.jpg        https://images.unsplash.com/photo-1786209273552-3b57dec47c94
-taller.jpg      https://images.unsplash.com/photo-1734535677994-1418118175ca
+portada.jpg     https://images.unsplash.com/photo-1720811559395-3ed8d1b16649
+camiones.jpg    https://images.unsplash.com/photo-1778103617525-76877c583fa5
+buses.jpg       https://images.unsplash.com/photo-1786545638116-1e78f52d1783 (recortada)
+camionetas.jpg  https://images.unsplash.com/photo-1758219944301-48c0bac14d21
+automoviles.jpg https://images.unsplash.com/photo-1617195920791-e42b4d1e559a
+taxis.jpg       https://images.unsplash.com/photo-1544011527-fcef363fb7ac
+plataforma.jpg  https://images.unsplash.com/photo-1601508836900-ee2aa7840a7b
 
-logo.webp / logo-192.png / favicon.png: logo de la página de Facebook del negocio.
+logo.webp / logo-192.png / favicon.png: logo del negocio (archivo entregado por el cliente).
