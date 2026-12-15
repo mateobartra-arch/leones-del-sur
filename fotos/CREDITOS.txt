@@ -1,2 +1,11 @@
 logo.webp / logo-192.png / favicon.png: logo del negocio (archivo entregado por el cliente).
-camion.webp / plataforma.webp / compartir.jpg: imágenes generadas con los modelos 3D propios de escena.js.
+
+Fotos y video referenciales de uso gratuito. Reemplazar por material real del local cuando haya.
+Unsplash (licencia Unsplash), https://images.unsplash.com/photo-...
+  camiones 1778341665926-521de6227e0b   peso 1592805144716-feeccccef5ac
+  cisterna 1656988826404-bbb5ccb779bc   chasis 1653328834596-22deef81dbc0
+  plataforma 1721072624083-e9c4b0f691b1 buses 1786545638116-1e78f52d1783
+  camionetas 1758219944301-48c0bac14d21 automoviles 1617195920791-e42b4d1e559a
+  taxis 1544011527-fcef363fb7ac
+Mixkit (Mixkit Free License), https://mixkit.co/free-stock-video/
+  portada.mp4 / portada.jpg / compartir.jpg: videos 45816 y 45824   conductor.jpg: video 17228
