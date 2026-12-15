@@ -8,4 +8,4 @@ Unsplash (licencia Unsplash), https://images.unsplash.com/photo-...
   camionetas 1758219944301-48c0bac14d21 automoviles 1617195920791-e42b4d1e559a
   taxis 1544011527-fcef363fb7ac
 Mixkit (Mixkit Free License), https://mixkit.co/free-stock-video/
-  portada.mp4 / portada.jpg / compartir.jpg: videos 45816 y 45824   conductor.jpg: video 17228
+  portada*.mp4 / portada*.jpg / compartir.jpg: videos 23011 y 45488 (panel del remolque editado a blanco)   conductor.jpg: video 17228

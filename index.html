@@ -10,12 +10,12 @@
 <meta property="og:locale" content="es_PE">
 <meta property="og:title" content="Leones del Sur | Revisión técnica en Arequipa">
 <meta property="og:description" content="Camiones, buses, camionetas, autos y taxis. Vía de Evitamiento Km 9, Cerro Colorado.">
-<meta property="og:image" content="https://mateobartra-arch.github.io/leones-del-sur/fotos/compartir.jpg">
+<meta property="og:image" content="https://mateobartra-arch.github.io/leones-del-sur/fotos/compartir.jpg?v=2">
 <meta property="og:url" content="https://mateobartra-arch.github.io/leones-del-sur/">
 <link rel="canonical" href="https://mateobartra-arch.github.io/leones-del-sur/">
 <link rel="icon" type="image/png" href="fotos/favicon.png">
 <link rel="apple-touch-icon" href="fotos/logo-192.png">
-<link rel="preload" as="image" href="fotos/portada.jpg">
+<link rel="preload" as="image" href="fotos/portada.jpg?v=2" media="(orientation:landscape)"><link rel="preload" as="image" href="fotos/portada-m.jpg?v=2" media="(orientation:portrait)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&display=swap" rel="stylesheet">
@@ -57,7 +57,7 @@ h2{font-size:clamp(30px,3.9vw,56px);font-weight:580;letter-spacing:-.032em;line-
 
 /* portada */
 .hero{position:relative;height:100vh;height:100svh;min-height:560px;background:var(--tinta);color:#fff;overflow:hidden;display:flex;align-items:flex-end}
-.hero video,.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%}
+.hero video,.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(12,13,15,.86),rgba(12,13,15,.3) 46%,rgba(12,13,15,0) 68%),linear-gradient(to bottom,rgba(12,13,15,.6),rgba(12,13,15,0) 24%)}
 .hero .wrap{position:relative;z-index:1;padding-bottom:36px}
 .hero .lema{font-size:clamp(46px,7.2vw,112px);font-weight:580;letter-spacing:-.045em;line-height:.96}
@@ -180,7 +180,10 @@ h2{font-size:clamp(30px,3.9vw,56px);font-weight:580;letter-spacing:-.032em;line-
 </div></header>
 <main>
   <section class="hero" id="inicio">
-    <video id="video" poster="fotos/portada.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"><source src="fotos/portada.mp4" type="video/mp4"></video>
+    <video id="video" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+    <script>{ // video vertical en celular, horizontal en computadora
+      const v = document.getElementById("video"), a = "fotos/portada" + (matchMedia("(orientation:portrait)").matches ? "-m" : "");
+      v.poster = a + ".jpg?v=2"; v.src = a + ".mp4?v=2"; }</script>
     <div class="wrap"><p class="lema">Listo para la ruta.</p><h1>Revisión técnica vehicular en Cerro Colorado, Arequipa</h1><div class="acc" id="heroAcc"></div></div>
   </section>
   <section class="sec" id="vehiculos"><div class="wrap" id="vehIn"></div></section>
@@ -317,7 +320,7 @@ addEventListener("scroll", alBajar, { passive: true }); addEventListener("resize
 const DI = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 document.head.append(Object.assign(document.createElement("script"), { type: "application/ld+json", textContent: JSON.stringify({
   "@context": "https://schema.org", "@type": "AutomotiveBusiness", name: N.nombre, alternateName: `${N.nombreCorto} - ${N.sede}`, legalName: N.razonSocial, taxID: N.ruc,
-  description: `${N.rubro} en ${N.distrito}, ${N.ciudad}. Revisión técnica de camiones, buses, camionetas, autos y taxis.`, url: N.url, logo: N.url + N.logo, image: N.url + "fotos/compartir.jpg", telephone: N.telefonos[0].num, email: N.correo,
+  description: `${N.rubro} en ${N.distrito}, ${N.ciudad}. Revisión técnica de camiones, buses, camionetas, autos y taxis.`, url: N.url, logo: N.url + N.logo, image: N.url + "fotos/compartir.jpg?v=2", telephone: N.telefonos[0].num, email: N.correo,
   address: { "@type": "PostalAddress", streetAddress: N.direccion, addressLocality: N.distrito, addressRegion: N.region, postalCode: N.codigoPostal, addressCountry: "PE" }, geo: { "@type": "GeoCoordinates", latitude: N.lat, longitude: N.lng }, hasMap: `https://www.google.com/maps?q=${N.lat},${N.lng}`,
   openingHoursSpecification: N.horario.map(x => ({ "@type": "OpeningHoursSpecification", dayOfWeek: x.d.map(d => DI[d]), opens: x.abre, closes: x.cierra })), contactPoint: { "@type": "ContactPoint", telephone: "+" + N.whatsapp, contactType: "customer service", availableLanguage: "es" }, areaServed: { "@type": "City", name: N.ciudad }, sameAs: [N.facebook] }) }));
 </script>
